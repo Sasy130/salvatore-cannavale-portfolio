@@ -1,3 +1,13 @@
+# Urban33 e anteprima di condivisione — 1 dicembre 2026
+
+Aggiunto Urban33.it come e-commerce Shopify realizzato dal titolare, con schermata della homepage pubblica e collegamento diretto al negozio. Il negozio esterno non è incorporato in iframe. Quattordici lavori complessivi: dodici nell’indice e due nella serie. Dati in lib/restored-projects.ts.
+
+Nuova immagine Open Graph e Twitter 1200×630, og-one-man-20261201.png, con sorgente SVG. Aggiornati titolo, descrizione e dominio canonico. Le piattaforme social possono mantenere anteprime precedenti nella propria cache. Corretta la selezione desktop: il clic conserva il progetto attivo e lo scroll sotto un puntatore fermo non cambia più l’anteprima; il toggle mobile è preservato.
+
+TypeScript, lint e build statica di produzione superati. Nella suite di quindici scenari, quattordici erano passati; il caso restante ha evidenziato la selezione desktop durante lo scroll, ora corretta. Ripetuti i tre scenari pertinenti (selezione/apertura, indice/tastiera/mobile, Urban33/OG): 3/3 passati sul build finale. Guida docs/URBAN33-E-CONDIVISIONE.md nell’archivio sorgente. Altre app e backend preservati.
+
+---
+
 # Dalla mappa al sito — 23 novembre 2026
 
 Nuova sezione dedicata alla serie personale di redesign del territorio, pensata per Instagram. A&J Rent Car e Rent Car Station sono spostati qui dall’indice principale: undici progetti personali e due proposte nella serie, senza duplicati. Menu «La serie», ancora #dalla-mappa-al-sito, copertine e dialoghi/demo esistenti riutilizzati. Proposte indipendenti, nessuna collaborazione o pubblicazione Instagram inventata.
