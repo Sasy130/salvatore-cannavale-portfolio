@@ -1,3 +1,11 @@
+# Ripristino dello showroom dopo navigazione e refresh
+
+La scelta della vettura ora viene recuperata anche quando il server normalizza l’URL ed esegue un caricamento completo. Si memorizza esclusivamente lo slug in sessionStorage, con fallback se lo storage non è disponibile. Aggiornati sorgente e test: coperti ritorno, ricaricamento e URL con o senza barra finale.
+
+TypeScript, lint senza warning e build superati. Il comando npm run test:studio è passato sul server nativo: desktop, touch mobile emulato, motion/reduced motion, sei modelli, visite, focus, tastiera, richieste rapide, URL, refresh, risorse, intro originale ed errore di rete/recupero.
+
+---
+
 # VELAR — Driving Studio · 2 dicembre 2026
 
 Apertura originale conservata. Nuovo showroom fotografico in homepage e Collection: sei modelli, selezione sticky, immagini predecodificate con transizioni laterali/diagonali/a iride, zoom di dettaglio, viste posteriori e abitacoli solo dove esistono foto autorizzate. Swipe orizzontale, tastiera, dati coerenti con il modello e ritorno dalle schede con selezione conservata. Nessun nuovo canvas, simulazione 360°, audio automatico o asset inventato.
