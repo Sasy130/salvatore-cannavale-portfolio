@@ -1,3 +1,13 @@
+# VELAR — Driving Studio · 2 dicembre 2026
+
+Apertura originale conservata. Nuovo showroom fotografico in homepage e Collection: sei modelli, selezione sticky, immagini predecodificate con transizioni laterali/diagonali/a iride, zoom di dettaglio, viste posteriori e abitacoli solo dove esistono foto autorizzate. Swipe orizzontale, tastiera, dati coerenti con il modello e ritorno dalle schede con selezione conservata. Nessun nuovo canvas, simulazione 360°, audio automatico o asset inventato.
+
+Sorgente completo aggiornato in source.tar.gz (src, scripts, docs, manifesti). Gli asset pubblici esistenti in public/demos/velar vanno copiati nella cartella public del sorgente isolato. Nuova guida docs/driving-studio.md. Comandi: npm ci; npm run build; npm start; npm run test:studio. Il server locale supporta il prefisso /demos/velar.
+
+Verifiche: TypeScript, lint e produzione superati. Test Playwright ripetibile del nuovo studio passato su desktop e touch mobile emulato, reduced motion, sei modelli, interni, zoom, tastiera, richieste rapide, URL/ritorno, cinque formati e risorse; introduzione originale e recupero dopo errore di rete passati. Nessun test su telefono fisico dichiarato. Portfolio principale, altri demo e backend preservati.
+
+---
+
 # VELAR — copia statica sul portfolio
 
 Sorgente Sites: `velar-exotic-rental`, commit `7919fde97298b3ba04f1ffe814913ffabb7c5c33`. Esportazione del 16 novembre 2026.
