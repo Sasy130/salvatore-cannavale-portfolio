@@ -1,3 +1,13 @@
+# Navigazione fluida nel contenitore Next e fotografia condivisa
+
+Le richieste Flight dell’export statico venivano interpretate dal contenitore Next come sue route e generavano 404. Il nuovo Script beforeInteractive normalizza esclusivamente i fetch GET same-origin ai file .txt di /demos/velar: elimina i soli header di negoziazione Next e preserva il nonce con un parametro non riservato. Gli altri fetch e gli altri siti restano invariati. Nessuna modifica al backend o alla configurazione globale del contenitore.
+
+La fotografia dello showroom è condivisa con la scheda attraverso un confine ViewTransition dedicato studio-car-[slug], separato dai confini già presenti per Key Vault e catalogo.
+
+Build, TypeScript, lint e test:studio passati. Verificata anche l’installazione del ponte prima delle richieste di navigazione (13 richieste normalizzate senza header RSC). La normalizzazione è stata prima provata sul dominio pubblico con desktop e mobile animato, senza errori di risorse. Guida completa docs/driving-studio.md nel sorgente aggiornato.
+
+---
+
 # Ripristino dello showroom dopo navigazione e refresh
 
 La scelta della vettura ora viene recuperata anche quando il server normalizza l’URL ed esegue un caricamento completo. Si memorizza esclusivamente lo slug in sessionStorage, con fallback se lo storage non è disponibile. Aggiornati sorgente e test: coperti ritorno, ricaricamento e URL con o senza barra finale.

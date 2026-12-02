@@ -1,48 +1,67 @@
 1:"$Sreact.fragment"
-2:"/demos/velar/_next/static/chunks/2jdd9nub-an4m.js"
+2:"/demos/velar/_next/static/chunks/1vng25-_c_v7_.js"
 3:"/demos/velar/_next/static/chunks/0j3t82j_genao.js"
-4:"/demos/velar/_next/static/chunks/44n5nmmr527_h.js"
-5:"/demos/velar/_next/static/chunks/067hutavcxy9h.js"
-6:I[50537,["$2","$3","$4","$5"],"SiteShell"]
-7:"/demos/velar/_next/static/chunks/27y6f_kt8m8x9.js"
-8:I[98887,["$7"],"default"]
-9:I[62095,["$7"],"default"]
-a:I[33626,["$2","$3","$4","$5"],""]
-b:I[6943,["$2","$3","$4","$5"],"default"]
-19:"ViewportBoundary"
-1a:I[40409,["$7"],"$19"]
-1b:"MetadataBoundary"
-1c:I[40409,["$7"],"$1b"]
-1d:"$Sreact.suspense"
+4:"/demos/velar/_next/static/chunks/0-ktci_a8bg68.js"
+5:"/demos/velar/_next/static/chunks/3hohcndm-eq8a.js"
+6:I[86950,["$2","$3","$4","$5"],""]
+7:I[50537,["$2","$3","$4","$5"],"SiteShell"]
+8:"/demos/velar/_next/static/chunks/27y6f_kt8m8x9.js"
+9:I[98887,["$8"],"default"]
+a:I[62095,["$8"],"default"]
+b:I[33626,["$2","$3","$4","$5"],""]
+c:I[6943,["$2","$3","$4","$5"],"default"]
+20:"ViewportBoundary"
+21:I[40409,["$8"],"$20"]
+22:"MetadataBoundary"
+23:I[40409,["$8"],"$22"]
+24:"$Sreact.suspense"
 :HL["/demos/velar/_next/static/chunks/2pptausjwlo5k.css","style"]
 :HL["/demos/velar/_next/static/chunks/07deyk04n-a82.css","style"]
 :HL["/demos/velar/fonts/dm-sans-latin.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2"}]
 :HL["/demos/velar/fonts/manrope-latin.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2"}]
 :HL["/demos/velar/cars/hero-exterior.webp","image"]
 :HL["/demos/velar/keys/revuelto-cutout.webp","image"]
-d:X
-10:X
-10:C
-11:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"children":[["$","div",null,{"className":"page-intro section","children":[["$","$La",null,{"href":"/","className":"page-breadcrumb","children":["VELAR / ","PRIVACY · DEMO"]}],["$","div",null,{"className":"eyebrow","children":"PRIVACY · DEMO"}],["$","h1",null,{"children":"Your data. With clarity."}],["$","p",null,{"children":"Informativa dimostrativa riferita alle funzionalità effettive di questo progetto. Da completare e sottoporre a verifica prima di un uso commerciale."}]]}],["$","article",null,{"className":"section legal-copy","children":[["$","h2",null,{"children":"1. Ambito e titolare"}],["$","p",null,{"children":"VELAR è un concept di sito di autonoleggio. Titolare del trattamento, ragione sociale, indirizzo, recapiti e referente privacy non sono stati forniti: questa informativa non sostituisce l’informativa di un’attività reale."}],["$","h2",null,{"children":"2. Modulo dimostrativo"}],["$","p",null,{"children":"Il modulo utilizza vettura, date, orari, località, nome, email, telefono e note esclusivamente nella memoria della pagina per comporre un riepilogo locale. Non invia questi dati a un backend, non li salva in un database né nella sessionStorage. Alla chiusura del modulo o della pagina i dati non sono conservati dall’applicazione. Non inserire informazioni sensibili, documenti o dati di pagamento."}],["$","h2",null,{"children":"3. Riepilogo scaricabile"}],["$","p",null,{"children":"Se scegli di scaricare il riepilogo, viene generato un file sul tuo dispositivo. La sua conservazione e cancellazione dipendono da te e dalle impostazioni del dispositivo. Non è una richiesta inviata né una prenotazione confermata."}],["$","h2",null,{"children":"4. Preferenze di navigazione"}],["$","p",null,{"children":"La sessionStorage registra soltanto lo stato dell’intro e lo slug della vettura selezionata. Questi dati non identificano direttamente una persona, non vengono inviati dal progetto e normalmente scadono con la sessione della scheda. La pagina Cookies descrive questi strumenti."}],"$L12","$L13","$L14","$L15","$L16"]}]]}],null,"$L17"]}],"p":"$@18","v":null,"s":"$d"}}]]
-e:[["children",{"s":"privacy","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@f","v":"$10","s":"$d"},"c":"$Q11"}]]
-0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/demos/velar/_next/static/chunks/2pptausjwlo5k.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/demos/velar/_next/static/chunks/07deyk04n-a82.css","precedence":"next"}],["$","script","script-0",{"src":"/demos/velar/_next/static/chunks/2jdd9nub-an4m.js","async":true}],["$","script","script-1",{"src":"/demos/velar/_next/static/chunks/0j3t82j_genao.js","async":true}],["$","script","script-2",{"src":"/demos/velar/_next/static/chunks/44n5nmmr527_h.js","async":true}],["$","script","script-3",{"src":"/demos/velar/_next/static/chunks/067hutavcxy9h.js","async":true}]],["$","html",null,{"lang":"it","data-scroll-behavior":"smooth","children":[["$","head",null,{"children":[["$","link",null,{"rel":"preload","href":"/demos/velar/fonts/dm-sans-latin.woff2","as":"font","type":"font/woff2","crossOrigin":"anonymous"}],["$","link",null,{"rel":"preload","href":"/demos/velar/fonts/manrope-latin.woff2","as":"font","type":"font/woff2","crossOrigin":"anonymous"}],["$","link",null,{"rel":"preload","href":"/demos/velar/cars/hero-exterior.webp","as":"image"}],["$","link",null,{"rel":"preload","href":"/demos/velar/keys/revuelto-cutout.webp","as":"image"}]]}],["$","body",null,{"style":{"--motion-route":"0.38s"},"children":["$","$L6",null,{"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","main",null,{"className":"section not-found","children":[["$","div",null,{"className":"eyebrow","children":"VELAR / 404"}],["$","span",null,{"className":"error-number","aria-hidden":"true","children":"404"}],["$","h1",null,{"children":"A different road."}],["$","p",null,{"children":["Questa pagina non è nella collezione.",["$","br",null,{}],"Scegli una nuova direzione."]}],["$","div",null,{"className":"summary-actions","children":[["$","$La",null,{"className":"button","href":"/collection","children":["ESPLORA LA COLLEZIONE ",["$","$Lb",null,{"icon":{"name":"arrow-right","size":24,"node":[["path",{"d":"M5 12h14","key":"1ays0h"}],["path",{"d":"m12 5 7 7-7 7","key":"xquz4c"}]]},"size":15}]]}],["$","$La",null,{"href":"/","className":"text-link","children":"TORNA ALLA HOME →"}]]}]]}],[]]}]}]}]]}]]}],"p":"$@c","v":null,"s":"$d"},"c":"$Qe"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1d",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Privacy — VELAR"}],["$","meta","1",{"name":"description","content":"Informativa dimostrativa sul trattamento dei dati del progetto VELAR."}],["$","meta","2",{"name":"robots","content":"noindex, follow"}],["$","meta","3",{"property":"og:title","content":"VELAR — Exotic Car Rental"}],["$","meta","4",{"property":"og:description","content":"Six keys. Six experiences. Un concept automotive di lusso."}],["$","meta","5",{"property":"og:site_name","content":"VELAR"}],["$","meta","6",{"property":"og:locale","content":"it_IT"}],["$","meta","7",{"property":"og:image","content":"https://velar-exotic-rental.one-man13.chatgpt.site/demos/velar/opengraph-image.jpg?opengraph-image.2b_ruw88phr1u.jpg"}],["$","meta","8",{"property":"og:image:type","content":"image/jpeg"}],["$","meta","9",{"property":"og:image:width","content":"1920"}],["$","meta","10",{"property":"og:image:height","content":"1440"}],["$","meta","11",{"property":"og:image:alt","content":"VELAR — Exotic Car Rental. Lamborghini Revuelto Opera Unica, fotografia autentica della collezione dimostrativa.\n"}],["$","meta","12",{"property":"og:type","content":"website"}],["$","meta","13",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","14",{"name":"twitter:title","content":"VELAR — Exotic Car Rental"}],["$","meta","15",{"name":"twitter:description","content":"Six keys. Six experiences. Un concept automotive di lusso."}],["$","meta","16",{"name":"twitter:image","content":"https://velar-exotic-rental.one-man13.chatgpt.site/demos/velar/opengraph-image.jpg?opengraph-image.2b_ruw88phr1u.jpg"}],["$","meta","17",{"name":"twitter:image:alt","content":"VELAR — Exotic Car Rental. Lamborghini Revuelto Opera Unica, fotografia autentica della collezione dimostrativa.\n"}],["$","meta","18",{"name":"twitter:image:type","content":"image/jpeg"}],["$","meta","19",{"name":"twitter:image:width","content":"1920"}],"$L1e","$L1f","$L20"]}]}],null]}],null]}],"p":"$@21","v":null,"s":"$d"}},"a":"$@22","u":"$@23","b":"z2GBzVfzcgopxsgwINz10"}
-24:I[40409,["$7"],"OutletBoundary"]
-26:I[12199,["$7"],"IconMark"]
-12:["$","h2",null,{"children":"5. Hosting e risorse"}]
-13:["$","p",null,{"children":"Font e fotografie sono serviti insieme al sito, senza richieste a Google Fonts, tracker, mappe o video incorporati. Il fornitore di hosting può trattare indirizzo IP, richieste HTTP e log tecnici per consegna, sicurezza e funzionamento del sito, secondo le proprie condizioni. Questa informativa dovrà indicare gestore, ruoli, localizzazione, tempi di conservazione e garanzie applicabili prima dell’uso commerciale."}]
-14:["$","h2",null,{"children":"6. Uso commerciale futuro"}]
-15:["$","p",null,{"children":"Prima di attivare un invio reale occorre definire titolare, finalità, base giuridica, destinatari e responsabili, tempi di conservazione, eventuali trasferimenti e modalità per esercitare accesso, rettifica, cancellazione, limitazione, opposizione e reclamo all’autorità competente. Nessun consenso marketing viene raccolto in questa demo."}]
-16:["$","$La",null,{"className":"text-link","href":"/cookies","children":"COOKIE E MEMORIZZAZIONE LOCALE →"}]
-17:["$","$L24",null,{"children":["$","$1d",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
-1e:["$","meta","20",{"name":"twitter:image:height","content":"1440"}]
-1f:["$","link","21",{"rel":"icon","href":"/demos/velar/icon.svg?icon.3esjzqx7x1x09.svg","sizes":"any","type":"image/svg+xml"}]
-20:["$","$L26","22",{}]
-d:300
-25:null
-23:true
-d:C
-22:0
-f:"$undefined"
-c:"$undefined"
-21:"$undefined"
-18:"$undefined"
+e:X
+11:X
+11:C
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"children":[["$","div",null,{"className":"page-intro section","children":[["$","$Lb",null,{"href":"/","className":"page-breadcrumb","children":["VELAR / ","PRIVACY · DEMO"]}],["$","div",null,{"className":"eyebrow","children":"PRIVACY · DEMO"}],["$","h1",null,{"children":"Your data. With clarity."}],["$","p",null,{"children":"Informativa dimostrativa riferita alle funzionalità effettive di questo progetto. Da completare e sottoporre a verifica prima di un uso commerciale."}]]}],["$","article",null,{"className":"section legal-copy","children":[["$","h2",null,{"children":"1. Ambito e titolare"}],["$","p",null,{"children":"VELAR è un concept di sito di autonoleggio. Titolare del trattamento, ragione sociale, indirizzo, recapiti e referente privacy non sono stati forniti: questa informativa non sostituisce l’informativa di un’attività reale."}],"$L13","$L14","$L15","$L16","$L17","$L18","$L19","$L1a","$L1b","$L1c","$L1d"]}]]}],null,"$L1e"]}],"p":"$@1f","v":null,"s":"$e"}}]]
+f:[["children",{"s":"privacy","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}]}]]}],"p":"$@10","v":"$11","s":"$e"},"c":"$Q12"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/demos/velar/_next/static/chunks/2pptausjwlo5k.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/demos/velar/_next/static/chunks/07deyk04n-a82.css","precedence":"next"}],["$","script","script-0",{"src":"/demos/velar/_next/static/chunks/1vng25-_c_v7_.js","async":true}],["$","script","script-1",{"src":"/demos/velar/_next/static/chunks/0j3t82j_genao.js","async":true}],["$","script","script-2",{"src":"/demos/velar/_next/static/chunks/0-ktci_a8bg68.js","async":true}],["$","script","script-3",{"src":"/demos/velar/_next/static/chunks/3hohcndm-eq8a.js","async":true}]],["$","html",null,{"lang":"it","data-scroll-behavior":"smooth","children":[["$","head",null,{"children":[["$","$L6",null,{"id":"velar-static-transport","strategy":"beforeInteractive","dangerouslySetInnerHTML":{"__html":"(()=>{if(window.__velarStaticTransport)return;window.__velarStaticTransport=true;\nconst originalFetch=window.fetch;window.fetch=function(input,init){try{const raw=typeof input==='string'?input:input instanceof URL?input.href:input.url;const url=new URL(raw,location.href);if(url.origin===location.origin&&url.pathname.startsWith('/demos/velar/')&&url.pathname.endsWith('.txt')){const request=new Request(input instanceof Request?input:url.href,init);if(request.method==='GET'){const headers=new Headers(request.headers);for(const name of ['rsc','next-router-prefetch','next-router-state-tree','next-router-segment-prefetch','next-url'])headers.delete(name);const nonce=url.searchParams.get('_rsc');url.searchParams.delete('_rsc');if(nonce)url.searchParams.set('__velar_flight',nonce);return originalFetch.call(window,new Request(url.href,new Request(request,{headers})));}}}catch{}return originalFetch.call(window,input,init);};\n})();"}}],["$","link",null,{"rel":"preload","href":"/demos/velar/fonts/dm-sans-latin.woff2","as":"font","type":"font/woff2","crossOrigin":"anonymous"}],["$","link",null,{"rel":"preload","href":"/demos/velar/fonts/manrope-latin.woff2","as":"font","type":"font/woff2","crossOrigin":"anonymous"}],["$","link",null,{"rel":"preload","href":"/demos/velar/cars/hero-exterior.webp","as":"image"}],["$","link",null,{"rel":"preload","href":"/demos/velar/keys/revuelto-cutout.webp","as":"image"}]]}],["$","body",null,{"style":{"--motion-route":"0.38s"},"children":["$","$L7",null,{"children":["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}],"notFound":[["$","main",null,{"className":"section not-found","children":[["$","div",null,{"className":"eyebrow","children":"VELAR / 404"}],["$","span",null,{"className":"error-number","aria-hidden":"true","children":"404"}],["$","h1",null,{"children":"A different road."}],["$","p",null,{"children":["Questa pagina non è nella collezione.",["$","br",null,{}],"Scegli una nuova direzione."]}],["$","div",null,{"className":"summary-actions","children":[["$","$Lb",null,{"className":"button","href":"/collection","children":["ESPLORA LA COLLEZIONE ",["$","$Lc",null,{"icon":{"name":"arrow-right","size":24,"node":[["path",{"d":"M5 12h14","key":"1ays0h"}],["path",{"d":"m12 5 7 7-7 7","key":"xquz4c"}]]},"size":15}]]}],["$","$Lb",null,{"href":"/","className":"text-link","children":"TORNA ALLA HOME →"}]]}]]}],[]]}]}]}]]}]]}],"p":"$@d","v":null,"s":"$e"},"c":"$Qf"},"h":{"r":["$","$1","h",{"children":[null,["$","$L21",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L23",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$24",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Privacy — VELAR"}],["$","meta","1",{"name":"description","content":"Informativa dimostrativa sul trattamento dei dati del progetto VELAR."}],["$","meta","2",{"name":"robots","content":"noindex, follow"}],["$","meta","3",{"property":"og:title","content":"VELAR — Exotic Car Rental"}],["$","meta","4",{"property":"og:description","content":"Six keys. Six experiences. Un concept automotive di lusso."}],["$","meta","5",{"property":"og:site_name","content":"VELAR"}],["$","meta","6",{"property":"og:locale","content":"it_IT"}],["$","meta","7",{"property":"og:image","content":"https://velar-exotic-rental.one-man13.chatgpt.site/demos/velar/opengraph-image.jpg?opengraph-image.2b_ruw88phr1u.jpg"}],"$L25","$L26","$L27","$L28","$L29","$L2a","$L2b","$L2c","$L2d","$L2e","$L2f","$L30","$L31","$L32","$L33"]}]}],null]}],null]}],"p":"$@34","v":null,"s":"$e"}},"a":"$@35","u":"$@36","b":"32szFs6L6neeRl4QtdgOI"}
+37:I[40409,["$8"],"OutletBoundary"]
+39:I[12199,["$8"],"IconMark"]
+13:["$","h2",null,{"children":"2. Modulo dimostrativo"}]
+14:["$","p",null,{"children":"Il modulo utilizza vettura, date, orari, località, nome, email, telefono e note esclusivamente nella memoria della pagina per comporre un riepilogo locale. Non invia questi dati a un backend, non li salva in un database né nella sessionStorage. Alla chiusura del modulo o della pagina i dati non sono conservati dall’applicazione. Non inserire informazioni sensibili, documenti o dati di pagamento."}]
+15:["$","h2",null,{"children":"3. Riepilogo scaricabile"}]
+16:["$","p",null,{"children":"Se scegli di scaricare il riepilogo, viene generato un file sul tuo dispositivo. La sua conservazione e cancellazione dipendono da te e dalle impostazioni del dispositivo. Non è una richiesta inviata né una prenotazione confermata."}]
+17:["$","h2",null,{"children":"4. Preferenze di navigazione"}]
+18:["$","p",null,{"children":"La sessionStorage registra soltanto lo stato dell’intro e lo slug della vettura selezionata. Questi dati non identificano direttamente una persona, non vengono inviati dal progetto e normalmente scadono con la sessione della scheda. La pagina Cookies descrive questi strumenti."}]
+19:["$","h2",null,{"children":"5. Hosting e risorse"}]
+1a:["$","p",null,{"children":"Font e fotografie sono serviti insieme al sito, senza richieste a Google Fonts, tracker, mappe o video incorporati. Il fornitore di hosting può trattare indirizzo IP, richieste HTTP e log tecnici per consegna, sicurezza e funzionamento del sito, secondo le proprie condizioni. Questa informativa dovrà indicare gestore, ruoli, localizzazione, tempi di conservazione e garanzie applicabili prima dell’uso commerciale."}]
+1b:["$","h2",null,{"children":"6. Uso commerciale futuro"}]
+1c:["$","p",null,{"children":"Prima di attivare un invio reale occorre definire titolare, finalità, base giuridica, destinatari e responsabili, tempi di conservazione, eventuali trasferimenti e modalità per esercitare accesso, rettifica, cancellazione, limitazione, opposizione e reclamo all’autorità competente. Nessun consenso marketing viene raccolto in questa demo."}]
+1d:["$","$Lb",null,{"className":"text-link","href":"/cookies","children":"COOKIE E MEMORIZZAZIONE LOCALE →"}]
+1e:["$","$L37",null,{"children":["$","$24",null,{"name":"Next.MetadataOutlet","children":"$@38"}]}]
+25:["$","meta","8",{"property":"og:image:type","content":"image/jpeg"}]
+26:["$","meta","9",{"property":"og:image:width","content":"1920"}]
+27:["$","meta","10",{"property":"og:image:height","content":"1440"}]
+28:["$","meta","11",{"property":"og:image:alt","content":"VELAR — Exotic Car Rental. Lamborghini Revuelto Opera Unica, fotografia autentica della collezione dimostrativa.\n"}]
+29:["$","meta","12",{"property":"og:type","content":"website"}]
+2a:["$","meta","13",{"name":"twitter:card","content":"summary_large_image"}]
+2b:["$","meta","14",{"name":"twitter:title","content":"VELAR — Exotic Car Rental"}]
+2c:["$","meta","15",{"name":"twitter:description","content":"Six keys. Six experiences. Un concept automotive di lusso."}]
+2d:["$","meta","16",{"name":"twitter:image","content":"https://velar-exotic-rental.one-man13.chatgpt.site/demos/velar/opengraph-image.jpg?opengraph-image.2b_ruw88phr1u.jpg"}]
+2e:["$","meta","17",{"name":"twitter:image:alt","content":"VELAR — Exotic Car Rental. Lamborghini Revuelto Opera Unica, fotografia autentica della collezione dimostrativa.\n"}]
+2f:["$","meta","18",{"name":"twitter:image:type","content":"image/jpeg"}]
+30:["$","meta","19",{"name":"twitter:image:width","content":"1920"}]
+31:["$","meta","20",{"name":"twitter:image:height","content":"1440"}]
+32:["$","link","21",{"rel":"icon","href":"/demos/velar/icon.svg?icon.3esjzqx7x1x09.svg","sizes":"any","type":"image/svg+xml"}]
+33:["$","$L39","22",{}]
+e:300
+38:null
+36:true
+e:C
+35:0
+10:"$undefined"
+d:"$undefined"
+34:"$undefined"
+1f:"$undefined"
