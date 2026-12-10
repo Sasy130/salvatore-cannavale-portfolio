@@ -1,3 +1,13 @@
+# Rimozione della serie dal portfolio — 10 dicembre 2026
+
+Eliminate dalla homepage la sezione Dalla mappa al sito e la voce La serie nel menu. A&J Rent Car e Rent Car Station sono rimossi dai dati del portfolio e non vengono trasferiti nell’indice principale. Rimangono dodici progetti, inclusi Urban33 e VELAR. Rimossi componente, CSS, configurazione e guida della serie dal sorgente attivo.
+
+TypeScript, lint e build statica di produzione passati. La verifica di rimozione è passata nella suite; un test precedente del puntatore è stato adattato al Chromium di sistema simulando un movimento reale, poi ripetuto insieme alla verifica di rimozione: 2/2 passati (gli altri quattordici scenari della suite erano passati). Navigazione, anteprima OG e Urban33 ricontrollati. Il sorgente aggiornato è in one-man-source.zip.
+
+Modifiche limitate al portfolio e al suo archivio sorgente. Applicazioni demo autonome, VELAR e backend non sono modificati.
+
+---
+
 # Urban33 e anteprima di condivisione — 1 dicembre 2026
 
 Aggiunto Urban33.it come e-commerce Shopify realizzato dal titolare, con schermata della homepage pubblica e collegamento diretto al negozio. Il negozio esterno non è incorporato in iframe. Quattordici lavori complessivi: dodici nell’indice e due nella serie. Dati in lib/restored-projects.ts.
