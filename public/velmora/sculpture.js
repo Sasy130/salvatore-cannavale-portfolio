@@ -1,8 +1,10 @@
+import {finishGlazing} from './exterior.js';
 import * as THREE from './vendor/three.module.js';
 
 // Lofted fiberglass and glazing share their seam positions, so every reveal has real depth.
-export function sculptSuperstructure({add,box,soft,line,cylinder,boat,white,black,glass,darkGlass,chrome,upholstery,teak,bronze}){
+export function sculptSuperstructure({sky,add,box,soft,line,cylinder,boat,white,black,glass,darkGlass,chrome,upholstery,teak,bronze}){
   const glazing=new THREE.MeshPhysicalMaterial({color:0x21424c,roughness:.075,metalness:.1,clearcoat:1,clearcoatRoughness:.045,ior:1.5,transparent:true,opacity:.87,side:THREE.DoubleSide,envMapIntensity:1.5});
+  finishGlazing(glazing,sky);
   function surface(positions,uv,indices){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));if(uv)g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(indices);g.computeVertexNormals();g.computeBoundingSphere();return g;}
   function shell(cx,rz,levels,mat){
     const steps=96,rows=Math.max(12,levels.length*4),curve=new THREE.CatmullRomCurve3(levels.map(([y,rx,widen=0])=>new THREE.Vector3(rx,y,widen)),false,'centripetal'),pos=[],uv=[],idx=[];
@@ -29,7 +31,35 @@ export function sculptSuperstructure({add,box,soft,line,cylinder,boat,white,blac
   shell(-6.25,2.98,[[4.04,2.05,-.12],[4.075,2.21,-.106],[4.12,2.54,-.064],[4.17,2.75,-.018],[4.21,2.82,0],[4.23,2.82,0]],white).name='Atria | rolled main window brow';
   arc(-6.25,2.475,2.60,2.872,black,.018);arc(-6.25,4.067,2.17,2.885,black,.014);
   shell(-4.65,2.28,[[4.52,2.14,-.008],[4.60,2.19,.01],[4.87,2.15,.025],[5.20,2.05,.014],[5.31,1.985,0],[5.34,1.96,-.006]],white).name='Atria | cambered upper coaming';
-  shell(-4.65,2.27,[[5.34,1.96],[6.53,1.57],[6.74,1.53]],glazing).name='Atria | curved upper glazing';
+  // Raked wraparound windshield. The centre pane is uninterrupted at eye level.
+  const windshield=glazing.clone();
+  finishGlazing(windshield,sky);
+  windshield.side=THREE.FrontSide;
+  windshield.opacity=.76;
+  windshield.depthWrite=false;
+  const inner=glass.clone();
+  inner.side=THREE.BackSide;
+  inner.opacity=.065;
+  const levels=[[5.34,1.96],[6.74,1.54]];
+  for(const material of [windshield,inner]){
+    shell(-4.65,2.27,levels,material).name='Atria | panoramic bridge windshield';
+  }
+  function onGlass(angle,t,inset){
+    const radius=1.96-.42*t;
+    return [-4.65-(radius-inset)*Math.cos(angle),5.34+t*1.40,(2.27-inset)*Math.sin(angle)];
+  }
+  for(const side of [-1,1]){
+    for(const angle of [.49,1.03,1.56]){
+      const foot=onGlass(side*angle,0,.018);
+      const top=onGlass(side*(angle-.065),1,.018);
+      line([foot,top],black,.082);
+      line([onGlass(side*angle,0,-.055),onGlass(side*(angle-.065),1,-.055)],chrome,.008);
+    }
+    const pivot=onGlass(side*.385,.96,.05);
+    const joint=onGlass(side*.19,.39,.09);
+    line([pivot,joint],black,.012);
+    line([onGlass(side*.19,.18,.09),onGlass(side*.19,.75,.09)],black,.014);
+  }
   shell(-4.65,2.44,[[6.74,1.54,-.17],[6.775,1.67,-.13],[6.825,1.91,-.065],[6.88,2.12,-.018],[6.92,2.21,0],[6.94,2.21,0]],white).name='Atria | rolled upper window brow';
   arc(-4.65,5.345,1.96,2.282,black,.018);arc(-4.65,6.767,1.65,2.297,black,.014);
   for(const side of [-1,1]){
@@ -46,8 +76,6 @@ export function sculptSuperstructure({add,box,soft,line,cylinder,boat,white,blac
     // Streamlined structural arches retain the exact solar panel and scanner clearances.
     const a=new THREE.Vector3(3.3,7.3,side*1.9),b=new THREE.Vector3(1.9,9.62,side*1.9),d=b.clone().sub(a);const arch=soft(.28,d.length(),.17,white,(a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2,.07);arch.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());
     const a2=new THREE.Vector3(-1.85,7.32,side*1.9),b2=new THREE.Vector3(-1.4,9.62,side*1.9),d2=b2.clone().sub(a2);const front=soft(.12,d2.length(),.12,chrome,(a2.x+b2.x)/2,(a2.y+b2.y)/2,side*1.9,.045);front.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d2.normalize());
-    soft(2.2,.28,1.05,white,-16.3,1.8,side*.78,.2);soft(2.08,.18,.98,upholstery,-16.3,2.03,side*.78,.15);
   }
-  for(const side of [-1,1]){const head=soft(.5,.24,.95,upholstery,-15.5,2.2,side*.78,.14);head.rotation.z=-.12;}
   return{glazing};
 }

@@ -2,6 +2,8 @@ import * as THREE from './vendor/three.module.js';
 import {roundedSolid} from './realism.js';
 
 export function buildMachinery({boat,add,box,soft,cylinder,line,white,chrome,bronze,black,warm}){
+  const start = boat.children.length;
+  const externalParts = new Set();
   const wall=new THREE.MeshStandardMaterial({color:0xe0e6e4,roughness:.52}),rubber=new THREE.MeshStandardMaterial({color:0x24363c,roughness:.7}),steel=new THREE.MeshStandardMaterial({color:0x8d9fa1,roughness:.29,metalness:.75});
   const enamel=new THREE.MeshPhysicalMaterial({color:0xe4e3d8,metalness:.1,roughness:.26,clearcoat:.7}),red=new THREE.MeshStandardMaterial({color:0x9b302a,roughness:.4}),brass=new THREE.MeshPhysicalMaterial({color:0xb59a56,metalness:.82,roughness:.25});
   const canvas=document.createElement('canvas');canvas.width=canvas.height=256;const c=canvas.getContext('2d');c.fillStyle='#8d9c9d';c.fillRect(0,0,256,256);c.strokeStyle='#64787b';c.lineWidth=2;for(let y=8;y<256;y+=16)for(let x=8;x<256;x+=16){c.beginPath();c.moveTo(x-3,y-3);c.lineTo(x+3,y+3);c.stroke()}const treadMap=new THREE.CanvasTexture(canvas);treadMap.wrapS=treadMap.wrapT=THREE.RepeatWrapping;treadMap.repeat.set(5,4);const tread=new THREE.MeshStandardMaterial({map:treadMap,roughness:.5,metalness:.5});
@@ -39,6 +41,7 @@ export function buildMachinery({boat,add,box,soft,cylinder,line,white,chrome,bro
     for(const bank of [-1,1]){const turbo=add(new THREE.TorusGeometry(.15,.065,10,24),steel,9.94,.30,z+bank*.36);turbo.rotation.y=Math.PI/2;orientedCylinder([9.85,.30,z+bank*.36],[10.22,.30,z+bank*.36],.105,rubber);}
     pipe([[10.22,.30,z],[10.48,.51,side*2.08],[11.30,.51,side*2.08],[11.75,.31,side*2.08]],steel,.09);
     pipe([[7.25,-.50,z-side*.5],[6.9,-.60,z-side*.5],[6.9,-1.04,z-side*.5],[10.7,-1.04,z-side*.5]],red,.025);
+    const externalStart = boat.children.length;
     // Exposed inclined shaft, bearing, external A-bracket and a five-bladed propeller.
     orientedCylinder([11.15,-.61,z],[14.45,-1.80,z],.055,chrome);
     orientedCylinder([12.48,-1.09,z],[12.78,-1.20,z],.105,steel);
@@ -54,6 +57,7 @@ export function buildMachinery({boat,add,box,soft,cylinder,line,white,chrome,bro
     }
     // Independent rudder aft of each propeller.
     const rudder=soft(.75,.72,.065,steel,15.35,-1.78,z,.08);rudder.rotation.z=-.08;cylinder(.035,1.10,chrome,15.15,-1.0,z);
+    for (const part of boat.children.slice(externalStart)) externalParts.add(part);
   }
   // Pumps, strainers, electrical cabinet and fire-suppression bottles are serviceable from the aisle.
   for(const z of [-1.45,1.45]){soft(.5,.95,.45,white,6.1,-.55,z,.04);for(let i=0;i<5;i++)box(.015,.04,.28,black,6.36,-.20-i*.12,z);cylinder(.10,.58,red,11.8,-.85,z);cylinder(.035,.09,chrome,11.8,-.51,z);}
@@ -66,5 +70,14 @@ export function buildMachinery({boat,add,box,soft,cylinder,line,white,chrome,bro
   box(.055,1.75,2.24,steel,12.35,-.04,0);box(.075,.96,1.96,black,12.30,.26,0);box(.08,.86,1.84,display,12.25,.26,0);box(.09,.17,1.96,black,12.28,-.43,0);
   for(const z of [-.66,-.22,.22,.66])orientedCylinder([12.20,-.43,z],[12.23,-.43,z],.034,z<0?chrome:brass);
   for(const z of [-.80,.80])box(6.25,.035,.06,warm,9.1,1.25,z);for(const x of [7.0,10.8]){const lamp=new THREE.PointLight(0xe7f5f2,4,5,2);lamp.position.set(x,1.05,0);boat.add(lamp);}
-  return{apply(color,packageIndex){enamel.color.set(color);for(const root of blocks)root.scale.x=packageIndex?1.02:.91;for(const h of heads)h.mesh.visible=packageIndex||h.index<6;},update(time){for(const p of propellers)p.group.rotation.x=time*.7*p.sign;}};
+  const compartment = new THREE.Group();
+  compartment.name = 'Atria | technical deck';
+  compartment.userData.dynamic = true;
+  compartment.position.y = -2.7;
+  for (const part of boat.children.slice(start)) {
+    if (!externalParts.has(part)) compartment.add(part);
+  }
+  compartment.visible = false;
+  boat.add(compartment);
+  return{compartment,apply(color,packageIndex){enamel.color.set(color);for(const root of blocks)root.scale.x=packageIndex?1.02:.91;for(const h of heads)h.mesh.visible=packageIndex||h.index<6;},update(time){for(const p of propellers)p.group.rotation.x=time*.7*p.sign;}};
 }

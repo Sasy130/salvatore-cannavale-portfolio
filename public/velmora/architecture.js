@@ -33,7 +33,7 @@ export function buildCanopy({add,white,black,chrome,warm}){
 }
 
 export function addGlazingDetails({add,line,black,chrome}){
-  for(const [cx,rz,low,high,rLow,rHigh] of [[-6.25,2.86,2.48,4.04,2.6,2.03],[-4.65,2.27,5.35,6.73,1.96,1.53]]){
+  for(const [cx,rz,low,high,rLow,rHigh] of [[-6.25,2.86,2.48,4.04,2.6,2.03]]){
     for(const theta of [-1.03,-.51,0,.51,1.03]){const p=[];for(let i=0;i<=12;i++){const t=i/12,r=THREE.MathUtils.lerp(rLow,rHigh,t);p.push([cx-r*Math.cos(theta),THREE.MathUtils.lerp(low,high,t),(rz+.008)*Math.sin(theta)])}line(p,black,.012).castShadow=false;}
     for(const [y,r] of [[low,rLow],[high,rHigh]]){const p=[];for(let i=0;i<=100;i++){let a=-Math.PI/2+i/100*Math.PI;p.push([cx-r*Math.cos(a),y,(rz+.012)*Math.sin(a)])}line(p,chrome,.007).castShadow=false;}
   }

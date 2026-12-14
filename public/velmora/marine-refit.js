@@ -56,11 +56,14 @@ export function buildMarineRefit(ctx){
   const led=luminous(0xffcb87),cool=luminous(0x48bed1);
   const linearGlow=new THREE.MeshBasicMaterial({color:0xffce96,transparent:true,opacity:.02,depthWrite:false,blending:THREE.AdditiveBlending});
   for(const s of [-1,1]){
-    // Recessed courtesy lights cast real light onto the side decks.
-    for(const x of [-12,-8,-3,2,7,11]){soft(.11,.065,.025,chrome,x,1.88,s*(x<-10?2.75:3.36),.015);box(.065,.026,.03,led,x,1.87,s*(x<-10?2.77:3.38));if([-8,2,11].includes(x))lamp(0xffca87,x,1.92,s*(x<-10?2.7:3.3),1.8,2.8);}
-    for(const [y,z,end,start] of [[4.31,3.075,9.0,-6.1],[7.01,2.535,3.6,-4.5]]){const points=[[start,y,s*z],[end,y,s*z]];line(points,led,.018).castShadow=false;line(points,linearGlow,.055).castShadow=false;for(const x of [start+1,end-1])lamp(0xffd29c,x,y-.14,s*(z-.08),4,4);}
+    for(const [y,z,end,start] of [[4.29,2.983,8.85,-6.23],[7.00,2.443,3.30,-4.64]]){
+      const points=[[start,y,s*z],[end,y,s*z]];
+      line(points,led,.011).castShadow=false;
+      line(points,linearGlow,.027).castShadow=false;
+      for(const x of [start+1,end-1])lamp(0xffd29c,x,y-.14,s*z,1.7,2.6);
+    }
     // Cyan underwater transom lights illuminate the water behind the bathing platform.
-    cylinder(.07,.025,chrome,14.9,.13,s*1.8);const p=add(new THREE.SphereGeometry(.055,12,8),cool,15.5,.13,s*1.8);p.castShadow=false;lamp(0x35c6dc,15.7,.04,s*1.7,7,4.5);
+    cylinder(.07,.025,chrome,14.9,.13,s*1.8);const p=add(new THREE.SphereGeometry(.055,12,8),cool,14.9,.145,s*1.8);p.castShadow=false;lamp(0x35c6dc,14.95,.06,s*1.8,2.4,2.8);
     const color=s<0?0xe82b26:0x36d47e,nav=luminous(color);soft(.23,.09,.10,black,-5.5,4.39,s*2.95,.025);soft(.16,.055,.045,nav,-5.54,4.405,s*3.01,.018);lamp(color,-5.54,4.42,s*3.08,1.8,2.2);
   }
   // Searchlight housings, masthead and stern navigation light.
@@ -70,5 +73,5 @@ export function buildMarineRefit(ctx){
   const scanner=new THREE.Group();scanner.userData.dynamic=true;scanner.position.set(2.65,10.25,0);boat.add(scanner);cylinder(.16,.32,white,2.65,10.04,0);
   const blade=new THREE.Mesh(new THREE.CapsuleGeometry(.08,1.6,5,24),white);blade.rotation.z=Math.PI/2;blade.scale.z=.72;scanner.add(blade);blade.castShadow=false;
   for(const z of [-.85,.85]){cylinder(.20,.22,white,2.3,10.10,z);add(new THREE.SphereGeometry(.25,24,16),white,2.3,10.37,z);}
-  return{update(time,dusk){linearGlow.opacity=.008+dusk*.07;scanner.rotation.y=time*Math.PI*.8;for(const {light,power} of fixtures)light.intensity=power*(.10+dusk*.9);for(const m of emitters)m.emissiveIntensity=.8+dusk*2;}};
+  return{update(time,dusk){linearGlow.opacity=.008+dusk*.07;scanner.rotation.y=time*Math.PI*.8;for(const {light,power} of fixtures)light.intensity=power*(.10+dusk*.9);for(const m of emitters)m.emissiveIntensity= .32+dusk*1.22;}};
 }
