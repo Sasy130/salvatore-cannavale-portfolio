@@ -3,7 +3,7 @@ import { Water } from './vendor/Water.js';
 import { Sky } from './vendor/Sky.js';
 import { RoundedBoxGeometry } from './vendor/RoundedBoxGeometry.js';
 
-export function createAtmosphere(renderer,scene,sunDirection){
+export function createAtmosphere(renderer,scene,sunDirection,manager){
   const sky=new Sky();sky.scale.setScalar(1200);scene.add(sky);
   // Poly Haven pure skies: Kloppenheim 06 and Qwantani Dusk 2.
   const night={value:0};
@@ -12,7 +12,7 @@ export function createAtmosphere(renderer,scene,sunDirection){
   uniforms.nightAmount=night;
   uniforms.daylight={value:0};
   uniforms.skyReady={value:0};
-  const loader=new THREE.TextureLoader();
+  const loader=new THREE.TextureLoader(manager);
   let loaded=0;
   function panorama(name){
     const map=loader.load('./assets/'+name+'.jpg',()=>{
@@ -54,11 +54,11 @@ export function createAtmosphere(renderer,scene,sunDirection){
     previous?.dispose();
     previousMode=mode;
   }
-  refreshEnvironment(-1);
+
   return {sky,uniforms:{day:{value:0}},update(day,night=0){
     sunDirection.set(.4,THREE.MathUtils.lerp(.16,.43,day),-.92).normalize();u.sunPosition.value.copy(sunDirection);sky.material.uniforms.nightAmount.value=night;uniforms.daylight.value=day;
     const mode=night>.99?2:day>.99?1:0;
-    if(loaded===2 && previousMode!==mode && (day<.01 || day>.99) && (night<.01 || night>.99)){
+    if(!environmentTarget || (loaded===2 && previousMode!==mode && (day<.01 || day>.99) && (night<.01 || night>.99))){
       refreshEnvironment(mode);
     }
     u.turbidity.value=THREE.MathUtils.lerp(2.65,2.15,day);u.rayleigh.value=THREE.MathUtils.lerp(2.35,2.25,day);
