@@ -160,3 +160,18 @@ test('FCM sends a system-displayable private notification with booking routing a
   assert.equal((await pg.query('SELECT status FROM native_push_outbox')).rows[0].status,'accepted');
  } finally {globalThis.fetch=original;}
 });
+
+test('owner login locks for one minute after eight failures without extending on retry', async () => {
+  const wrong = () => call('admin/login', {password:'incorrect-password'});
+  for (let i=0; i<7; i++) assert.equal((await wrong()).status, 401);
+  const blocked = await wrong();
+  assert.equal(blocked.status, 429);
+  assert.equal(blocked.headers.get('retry-after'), '60');
+  const expiry = async () => (await pg.query('SELECT expires FROM casa_mia.attempts')).rows[0].expires;
+  const until = await expiry();
+  assert.equal((await call('admin/login', {password:env.ADMIN_PASSWORD})).status, 429);
+  assert.equal(await expiry(), until);
+  await pg.exec('UPDATE casa_mia.attempts SET expires=0');
+  await login();
+  assert.equal((await pg.query('SELECT * FROM casa_mia.attempts')).rows.length, 0);
+});

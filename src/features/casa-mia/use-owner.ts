@@ -44,6 +44,7 @@ export async function ownerAPI<T>(
   if (!r.ok)
     throw Object.assign(new Error(b.error || "Operazione non riuscita."), {
       status: r.status,
+      retryAfter: b.retryAfter,
     });
   return b;
 }

@@ -602,16 +602,35 @@ export async function handleAPI(req, env) {
           .split(",")[0]
           .trim(),
         attempt = await one(db, "SELECT * FROM attempts WHERE key=?", key);
-      if (attempt && attempt.expires > Date.now() && attempt.count >= 8)
-        return json({ error: "Troppi tentativi. Riprova tra 15 minuti." }, 429);
+      const limit = 8;
+      function locked(expires) {
+        const retryAfter = Math.max(1, Math.ceil((expires - Date.now()) / 1000));
+        return json(
+          { error: `Troppi tentativi. Riprova tra ${retryAfter} s.`, retryAfter },
+          429,
+          { "Retry-After": String(retryAfter) },
+        );
+      }
+      if (attempt && attempt.expires > Date.now() && attempt.count >= limit)
+        return locked(attempt.expires);
       const input = await body(req);
       if (!(await same(String(input.password || ""), env.ADMIN_PASSWORD))) {
-        await db
-          .prepare(
-            "INSERT INTO attempts (key,count,expires) VALUES (?,1,?) ON CONFLICT(key) DO UPDATE SET count=CASE WHEN attempts.expires < ? THEN 1 ELSE attempts.count+1 END,expires=?",
-          )
-          .bind(key, Date.now() + 900000, Date.now(), Date.now() + 900000)
-          .run();
+        const now = Date.now();
+        // Track failures for 15 minutes. Concurrent requests must not extend a lock.
+        const failed = await one(
+          db,
+          `INSERT INTO attempts (key,count,expires) VALUES (?,1,?)
+           ON CONFLICT(key) DO UPDATE SET
+             count=CASE WHEN attempts.expires <= ? THEN 1
+                        ELSE LEAST(attempts.count+1, ?) END,
+             expires=CASE WHEN attempts.expires <= ? THEN excluded.expires
+                          WHEN attempts.count >= ? THEN attempts.expires
+                          WHEN attempts.count = ? THEN ?
+                          ELSE excluded.expires END
+           RETURNING count,expires`,
+          key, now + 900000, now, limit, now, limit, limit - 1, now + 60000,
+        );
+        if (failed.count >= limit) return locked(failed.expires);
         return json({ error: "Password non corretta." }, 401);
       }
       await db.prepare("DELETE FROM attempts WHERE key=?").bind(key).run();

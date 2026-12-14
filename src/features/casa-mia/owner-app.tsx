@@ -537,7 +537,18 @@ export function OwnerApp() {
     [to, setTo] = useState(""),
     [financeTab, setFinanceTab] = useState("dues"),
     [range, setRange] = useState<{ start: string; end: string } | null>(null),
-    [loginError, setLoginError] = useState("");
+    [loginError, setLoginError] = useState(""),
+    [retryUntil, setRetryUntil] = useState(0),
+    [remaining, setRemaining] = useState(0);
+  useEffect(() => {
+    if (!retryUntil) return;
+    const timer = setInterval(() => {
+      const seconds = Math.ceil((retryUntil - Date.now()) / 1000);
+      setRemaining(Math.max(0, seconds));
+      if (seconds <= 0) setRetryUntil(0);
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [retryUntil]);
   const today = propertyToday(),
     [month, setMonth] = useState(today.slice(0, 7) + "-01");
   useEffect(() => {
@@ -667,6 +678,7 @@ export function OwnerApp() {
               <form
                 onSubmit={async (e) => {
                   e.preventDefault();
+                  if (remaining || owner.busy) return;
                   const form = e.currentTarget;
                   setLoginError("");
                   try {
@@ -675,7 +687,11 @@ export function OwnerApp() {
                     );
                     form.reset();
                   } catch (e) {
-                    setLoginError((e as Error).message);
+                    const error = e as Error & { retryAfter?: number };
+                    if (error.retryAfter && error.retryAfter > 0) {
+                      setRemaining(error.retryAfter);
+                      setRetryUntil(Date.now() + error.retryAfter * 1000);
+                    } else setLoginError(error.message);
                   }
                 }}
               >
@@ -694,8 +710,12 @@ export function OwnerApp() {
                     {loginError}
                   </p>
                 )}
-                <Primary type="submit" busy={owner.busy}>
-                  Accedi alla gestione <ArrowRight size={17} />
+                <Primary type="submit" busy={owner.busy} disabled={remaining > 0}>
+                  {remaining > 0 ? (
+                    <span role="timer">Troppi tentativi. Riprova tra {remaining} s</span>
+                  ) : (
+                    <>Accedi alla gestione <ArrowRight size={17} /></>
+                  )}
                 </Primary>
               </form>
             ) : (
