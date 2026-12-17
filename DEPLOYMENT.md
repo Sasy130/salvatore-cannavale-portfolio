@@ -217,3 +217,8 @@ Galleria finale riprogettata come due fotografie complete: camera in un’apertu
 Raccordo camera da letto attraverso un pannello a tutta larghezza animato soltanto via transform; immagine con dolly minimo e caricamento anticipato. Scene coperte nascoste e cornici sovrapposte disattivate su mobile. Niente blur della navbar durante lo scroll mobile. Foto camera ricompressa WebP da 525720 a 274184 byte, mantenendo 1800×1200 pixel. Miglioramenti di costo/rendering verificati nel codice e nel browser; fluidità fisica Samsung da confermare dal proprietario.
 
 Test browser su 1440/390/360 pixel: dittico senza overflow laterale, apertura galleria, footer con CTA libera, camera senza maschera per-frame, percorso date/totale/prenotazione simulato, inversione dello scroll e movimento ridotto; audit prenotazione senza violazioni. Dodici test demo, asset, typecheck e build passati. Nessuna prenotazione reale creata, backend/app Android/altre sezioni del portfolio preservati.
+
+
+## RE:BORN — Proposte (17 dicembre 2026)
+
+Aggiornata la pagina `/proposte` esistente con il concept RE:BORN e mantenuti i due redesign precedenti. Una sola voce «Proposte» nel menu editoriale della home; navigazione HTML normale verso la pagina esistente. RE:BORN resta ospitato sul Site autorizzato pubblico, senza raccolta di dati o invii reali. Riferimenti del chunk statico versionati; sorgente riproducibile con `portfolio-source/apply-proposte.mjs` prima del prossimo export. Tutte le altre route e i servizi esistenti sono invariati. Ambiente di sviluppo non disponibile: controllo sintattico JS e collegamenti nel repository; build locale e verifica visiva non eseguite.

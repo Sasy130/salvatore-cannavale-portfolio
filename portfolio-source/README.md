@@ -1,3 +1,11 @@
+# Proposte — 17 dicembre 2026
+
+La navigazione editoriale della home ha una sola nuova voce, «Proposte», che apre la pagina esistente `/proposte` con un normale link HTML. RE:BORN è aggiunto come concept indipendente; quello e i suoi asset risiedono sul Site pubblico originale, non vengono duplicati qui. I due redesign esistenti sono preservati.
+
+L'export statico è stato aggiornato con un chunk di navigazione versionato e i relativi riferimenti. L'archivio sorgente originale non è stato riscritto: prima del prossimo export, dopo aver estratto l'archivio, applicare `node /percorso/portfolio-source/apply-proposte.mjs /percorso/sorgente-estratto`. Lo script controlla e applica esclusivamente le due modifiche di navigazione, ed è idempotente. Preservare il file `public/one-man/proposte.html` quando si copia il nuovo export.
+
+---
+
 # Rimozione della serie dal portfolio — 10 dicembre 2026
 
 Eliminate dalla homepage la sezione Dalla mappa al sito e la voce La serie nel menu. A&J Rent Car e Rent Car Station sono rimossi dai dati del portfolio e non vengono trasferiti nell’indice principale. Rimangono dodici progetti, inclusi Urban33 e VELAR. Rimossi componente, CSS, configurazione e guida della serie dal sorgente attivo.
