@@ -1,3 +1,17 @@
+# ONE MAN · Il vinile
+
+Il tramonto si trasforma in notte toccando il sole o trascinandolo in orizzontale. Il selettore «Scena notturna» permette di fare la stessa cosa da tastiera. La palette accompagna il visitatore fino ai contatti. L’apertura, il menu fotografico, l’indice dei dodici progetti e la cartolina restano parte dello stesso percorso.
+
+## Dove intervenire
+
+- `components/vice/Coast.tsx` e `vice.css` gestiscono il gesto, le luci e il movimento nel cielo. `VicePortfolio.tsx` collega lo stato alle sezioni e alle animazioni di scorrimento.
+- `Record.tsx` e `record.css` contengono il disco e il comando nell’intestazione. Il sintetizzatore in `soundtrack.ts` viene caricato solo al primo avvio volontario della musica. Il brano originale ha 16 battute a 92 BPM. Quando cambiano le luci cambiano anche i timbri. Aprendo il menu, un progetto o l’introduzione la riproduzione si sospende.
+- `EditorialProjects.tsx` gestisce le anteprime e i gesti. `MenuPrint.tsx` gestisce le immagini del menu. Per modificare i progetti usa `lib/restored-projects.ts`. Da computer, «Formato telefono» ridimensiona il riquadro di una demo locale a 390 pixel. Il negozio esterno Urban33 si apre sul suo dominio.
+
+I test della homepage sono in `tests/vice.spec.ts`. Le istruzioni per la build e l’export sul dominio restano quelle riportate sotto, inclusa la conservazione di `public/one-man/proposte.html`.
+
+---
+
 # ONE MAN · Cartolina dal lungomare
 
 Il nuovo finale comincia da [Chi sono](https://www.salvatorecannavale.it/#chi-sono). Tocca la cartolina o attiva «I miei servizi» con Invio o Spazio per leggere il retro. «Lavoriamo insieme» porta ai [contatti](https://www.salvatorecannavale.it/#contatti). L’indirizzo apre la posta e il pulsante a fianco lo copia. Quando il browser nega l’accesso agli appunti, il sito seleziona l’indirizzo per la copia manuale.
