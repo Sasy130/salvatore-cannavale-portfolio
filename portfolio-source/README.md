@@ -1,3 +1,29 @@
+# ONE MAN · Tramonto e notte
+
+Il portfolio usa la firma SC e un paesaggio illustrato con due luci. Il comando nella prima schermata passa alla notte e torna al tramonto. La seconda immagine viene richiesta al primo utilizzo. Le illustrazioni sono state generate appositamente per questo sito e sono disponibili in WebP a due risoluzioni. I caratteri sono ospitati sul dominio con licenze in `public/assets/licenses`.
+
+La home è in `components/vice/VicePortfolio.tsx`. Atmosfera, controlli della luce e parallasse sono in `Coast.tsx`, `TypographicBackdrop.tsx` e `vice.css`. Le schede si sfogliano anche con le frecce e il gesto laterale. Restano le anteprime interattive dei siti locali e il collegamento al negozio Urban33. I dodici progetti sono in `lib/restored-projects.ts`, i testi personali e l'email in `lib/portfolio-data.ts`.
+
+Le voci dei due menu sono in `components/vice/Masthead.tsx`. Proposte è ora nel sorgente, quindi lo script storico `apply-proposte.mjs` non va più applicato a questa versione. La pagina `/proposte`, le demo e le loro risorse vivono nel repository principale. Non cancellare i file esterni all'export, incluso `public/one-man/proposte.html`.
+
+## Avvio dal sorgente
+
+Estrarre `portfolio-source/one-man-source.zip` ed eseguire `npm ci`, poi `npm run dev`. Per controllare una versione destinata al dominio attuale usare i seguenti comandi nella cartella estratta.
+
+```sh
+npm run typecheck
+npm run lint
+NEXT_PUBLIC_ASSET_BASE=/one-man NEXT_PUBLIC_SITE_URL=https://www.salvatorecannavale.it npm run build:static
+npx playwright install chromium
+STATIC_ASSET_BASE=/one-man npm run test:static -- --grep vice
+```
+
+Per aggiornare il sito copiare il contenuto di `out/` in `public/one-man/` del repository principale, conservare i file indipendenti e aggiornare lo ZIP insieme all'export. Le note successive descrivono le revisioni precedenti.
+
+Verifiche locali della revisione del 17 dicembre 2026 superate. TypeScript, lint, build con prefisso /one-man e 18 scenari della suite vice in Chromium di sistema. Controllati i 12 URL e /proposte. Verifiche mobili in emulazione.
+
+---
+
 # Proposte — 17 dicembre 2026
 
 La navigazione editoriale della home ha una sola nuova voce, «Proposte», che apre la pagina esistente `/proposte` con un normale link HTML. RE:BORN è aggiunto come concept indipendente; quello e i suoi asset risiedono sul Site pubblico originale, non vengono duplicati qui. I due redesign esistenti sono preservati.
