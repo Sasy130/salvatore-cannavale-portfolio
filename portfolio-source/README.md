@@ -1,3 +1,13 @@
+# ONE MAN · Cartolina dal lungomare
+
+Il nuovo finale comincia da [Chi sono](https://www.salvatorecannavale.it/#chi-sono). Tocca la cartolina o attiva «I miei servizi» con Invio o Spazio per leggere il retro. «Lavoriamo insieme» porta ai [contatti](https://www.salvatorecannavale.it/#contatti). L’indirizzo apre la posta e il pulsante a fianco lo copia. Quando il browser nega l’accesso agli appunti, il sito seleziona l’indirizzo per la copia manuale.
+
+I testi, la lista dei servizi e i controlli si trovano in `components/vice/FinalContact.tsx`. Per cambiare l’email modifica `identity.email` in `lib/portfolio-data.ts`. Stili e animazioni del finale sono in `components/vice/final-contact.css` e `components/vice/VicePortfolio.tsx`. Le illustrazioni originali in `public/assets/finale` vengono caricate in prossimità delle sezioni e hanno versioni dedicate agli schermi piccoli e verticali.
+
+Per avvio, build e pubblicazione restano valide le istruzioni della versione precedente qui sotto.
+
+---
+
 # ONE MAN · Tramonto e notte
 
 Il portfolio usa la firma SC e un paesaggio illustrato con due luci. Il comando nella prima schermata passa alla notte e torna al tramonto. La seconda immagine viene richiesta al primo utilizzo. Le illustrazioni sono state generate appositamente per questo sito e sono disponibili in WebP a due risoluzioni. I caratteri sono ospitati sul dominio con licenze in `public/assets/licenses`.
