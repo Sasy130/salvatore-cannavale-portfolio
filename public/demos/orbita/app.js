@@ -28,9 +28,38 @@ const heroFilms = [
   {id:'interstellar',image:'interstellar-scene.jpg',alt:'Una navicella davanti alle onde gigantesche del pianeta di Miller',title:'INTERSTELLAR',subtitle:'ORBITA REWIND',tagline:'Oltre lo spazio. Oltre il tempo.<br><span>Di nuovo, sul grande schermo.</span>',titleClass:'hero-title-long'},
   {id:'budapest',image:'wes-scene.jpg',alt:'La hall simmetrica del Grand Budapest Hotel',title:'GRAND<br>BUDAPEST',subtitle:'HOTEL',tagline:'Certe porte aprono altri mondi.<br><span>Questa sera, entra in quello di Wes.</span>',titleClass:'hero-title-stacked'}
 ];
+const minimalMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let wipe;
+function projectImage(featured, index, direction) {
+  const screen = $('.cinema-screen-image');
+  const current = $('.hero-image:not(.outgoing)');
+  if (current.src.endsWith(featured.image)) return;
+  const incoming = new Image();
+  incoming.alt = featured.alt;
+  incoming.className = 'hero-image';
+  incoming.src = '/demos/orbita/assets/' + featured.image;
+  const present = () => {
+    if (heroIndex !== index || !incoming.naturalWidth || $('.hero-image:not(.outgoing)').src === incoming.src) return;
+    wipe?.cancel();
+    const previous = $('.hero-image:not(.outgoing)');
+    previous.classList.add('outgoing');
+    previous.alt = '';
+    screen.append(incoming);
+    if (minimalMotion.matches) { previous.remove(); return; }
+    wipe = incoming.animate([
+      {clipPath:direction > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)'},
+      {clipPath:'inset(0 0 0 0)'}
+    ],{duration:570,easing:'cubic-bezier(.22,.7,.15,1)'});
+    wipe.oncancel = wipe.onfinish = () => previous.remove();
+  };
+  if (incoming.complete) present(); else incoming.onload = present;
+}
 function renderFeatured(index, syncBooking = true) {
+  const direction=index-heroIndex;
   heroIndex=(index+heroFilms.length)%heroFilms.length;
-  const featured=heroFilms[heroIndex],film=getFilm(featured.id),image=$('.hero-image');
+  const featured=heroFilms[heroIndex],film=getFilm(featured.id);
+  projectImage(featured,heroIndex,direction);
+  $('#feature-room').textContent = 'SALA ' + String(film.hall).padStart(2,'0');
   $('.cinema-stage').dataset.world=featured.id;
   const heading=$('#hero-film-title');heading.innerHTML=featured.title;heading.className=featured.titleClass;
   $('#hero-film-subtitle').textContent=featured.subtitle;
@@ -38,17 +67,12 @@ function renderFeatured(index, syncBooking = true) {
   $('#hero-film-meta').innerHTML=`${film.director.toUpperCase()} <span>·</span> ${film.genre.toUpperCase()} <span>·</span> ${film.duration} MIN`;
   $('.feature-film').dataset.film=film.id;$('.feature-film').setAttribute('aria-label',`Scopri ${film.title}`);
   $('.hero-trailer').dataset.trailer=film.id;
-  $('#hero-buy').setAttribute('aria-label',`Acquista biglietti per ${film.title}: scegli i posti nella biglietteria demo`);
   $('.feature-index').textContent=`${String(heroIndex+1).padStart(2,'0')} / 03`;
   $$('.reel-film').forEach((button,i)=>{button.classList.toggle('active',i===heroIndex);button.setAttribute('aria-pressed',String(i===heroIndex));});
-  const show=()=>image.classList.remove('is-switching');
-  if(!image.src.endsWith(featured.image)){
-    image.classList.add('is-switching');const requestedIndex=heroIndex;const preload=new Image();
-    preload.onload=()=>{if(heroIndex!==requestedIndex)return;image.src=preload.src;image.alt=featured.alt;image.addEventListener('load',show,{once:true});if(image.complete)show();};
-    preload.onerror=show;preload.src=`/demos/orbita/assets/${featured.image}`;
-  }
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    $('.hero-title-wrap').animate([{opacity:.1,transform:'translateY(20px)'},{opacity:1,transform:'translateY(0)'}],{duration:650,easing:'cubic-bezier(.19,1,.22,1)'});
+  if(!minimalMotion.matches){
+    const headingBlock=$('.hero-title-wrap');
+    headingBlock.getAnimations().forEach(motion=>motion.cancel());
+    headingBlock.animate([{opacity:.1,transform:'translateY(12px)',clipPath:'inset(75% 0 0)'},{opacity:1,transform:'translateY(0)',clipPath:'inset(-12% -4%)'}],{duration:560,easing:'cubic-bezier(.19,1,.22,1)'});
   }
   if(syncBooking){quickState.film=film.id;quickState.time=null;syncQuickBooking();}
 }
@@ -70,6 +94,11 @@ function syncQuickBooking(){
   $('#quick-time').innerHTML=screenings.length?screenings.map(screening=>`<option value="${screening.time}">${screening.time} · ${screening.original?'V.O. sott. ITA':'Italiano'}</option>`).join(''):'<option value="">Nessun orario oggi</option>';
   if(selected)$('#quick-time').value=selected.time;
   $('#quick-time').disabled=!selected;$('.quick-buy').disabled=!selected;$('#dock-buy').disabled=!selected;
+  const feature=getFilm(heroFilms[heroIndex].id);
+  const target=selected && film.id===feature.id ? {...selected,day:state.day} : nextScreening(feature);
+  const when=target ? (target.day===0?'Oggi':target.day===1?'Domani':dateFormat(days[target.day],{day:'numeric',month:'short'})) + ' ' + target.time : '';
+  $('#hero-session').textContent=when;
+  $('#hero-buy').setAttribute('aria-label', 'Biglietti per ' + feature.title + ', ' + when + '. Scegli i posti nella biglietteria demo.');
   const member=readLocal('orbita-club-v1',false);
   $('#quick-price').textContent=member?'Orbita Club 8,40 €':'Intero 10,50 € · Under 26 a 7 €';
   $('#quick-status').textContent=selected?`${film.title}, ${dateFormat(days[state.day],{weekday:'long',day:'numeric',month:'long'})}, ore ${selected.time}, ${selected.original?'versione originale sottotitolata':'in italiano'}.`: 'Nessuno spettacolo disponibile nel giorno selezionato. Scegli un altro giorno.';
@@ -150,18 +179,39 @@ function showtimeButton(film, screening, extra = '') {
 function renderDates() {
   $('#date-tabs').innerHTML = days.map((date, index) => `<button class="date-tab" data-day="${index}" aria-pressed="${state.day === index}" aria-label="${index === 0 ? 'Oggi, ' : ''}${dateFormat(date,{weekday:'long',day:'numeric',month:'long'})}"><span class="day-name">${index === 0 ? 'Oggi' : index === 1 ? 'Domani' : dateFormat(date,{weekday:'short'})}</span><span class="day-num">${dateFormat(date,{day:'2-digit'})}</span><span class="day-month">${dateFormat(date,{month:'short'})}</span></button>`).join('');
 }
+// Minutes after the start of the selected cinema day; late shows may finish tomorrow.
+const deadline = $('#deadline');
+const noLimit = Number(deadline.max);
+const formatMinutes = minutes => [Math.floor(minutes / 60) % 24, minutes % 60].map(n => String(n).padStart(2, '0')).join(':');
+function endsAt(film, screening) {
+  const [hour, minute] = screening.time.split(':').map(Number);
+  return hour * 60 + minute + film.duration;
+}
+function selectDeadline(){
+  const limit = Number(deadline.value);
+  const label = limit===noLimit?'Qualsiasi ora':formatMinutes(limit);
+  $('#deadline-value').textContent = label;
+  $('#deadline-reset').hidden = limit===noLimit;
+  deadline.setAttribute('aria-valuetext',label+(limit>=1440&&limit!==noLimit?' del giorno successivo':''));
+  deadline.style.setProperty('--until', ((limit - Number(deadline.min))/(noLimit - Number(deadline.min))*100)+'%');
+}
 function renderFilms() {
-  const filtered = films.filter(film => (state.genre === 'all' || film.genre === state.genre) && (!state.original || schedule(film).some(s => s.original)));
-  const shown = state.expanded ? filtered : filtered.slice(0, 4);
+  const limit = Number(deadline.value);
+  const options = film => schedule(film).filter(s=>(!state.original || s.original) && (limit===noLimit || (!isPast(s.time) && endsAt(film,s)<=limit)));
+  const filtered = films.filter(film => (state.genre === 'all' || film.genre === state.genre) && options(film).length);
+  const allVisible = state.expanded || limit!==noLimit;
+  const shown = allVisible ? filtered : filtered.slice(0, 4);
+  revealObserver?.disconnect();
   $('#film-grid').innerHTML = shown.map((film, index) => {
-    const screenings = schedule(film).filter(s => !state.original || s.original);
+    const screenings = options(film);
     const allPast = screenings.every(s => isPast(s.time));
-    return `<article class="film-card reveal"><button class="film-poster" data-film="${film.id}" aria-label="Scopri ${escapeHTML(film.title)}"><img src="/demos/orbita/assets/${film.image}" alt="Locandina di ${escapeHTML(film.title)}" loading="lazy" width="500" height="750"><span class="poster-tag ${index === 0 && state.genre === 'all' ? 'highlight' : ''}">${film.id === 'dune' ? '4K LASER' : film.id === 'interstellar' ? 'DI NUOVO AL CINEMA' : film.id === 'perfect-days' ? 'DA NON PERDERE' : film.id === 'poor-things' ? 'VISIONI D’AUTORE' : 'ORBITA REWIND'}</span><span class="poster-arrow">${icon('arrow')}</span></button><div class="film-meta"><span>${film.genre}</span><span>${film.duration} MIN · ${film.year}</span></div><h3><button class="film-title-button" data-film="${film.id}">${film.title}</button></h3><p class="film-director">di ${film.director}</p><div class="film-times">${screenings.map(s => showtimeButton(film,s)).join('')}</div><p class="film-format">${allPast ? 'OGGI GIÀ INIZIATO · SCOPRI DOMANI' : `SALA ${String(film.hall).padStart(2,'0')} · ${state.original ? 'V.O. CON SOTTOTITOLI ITA' : 'ITA / V.O. SOTTOTITOLATA'}`}</p></article>`;
+    const ending = limit!==noLimit ? 'FINE STIMATA · ' + screenings.map(s=>formatMinutes(endsAt(film,s))).join(' / ') : '';
+    return `<article class="film-card reveal"><button class="film-poster" data-film="${film.id}" aria-label="Scopri ${escapeHTML(film.title)}"><img src="/demos/orbita/assets/${film.image}" alt="Locandina di ${escapeHTML(film.title)}" loading="lazy" width="500" height="750"><span class="poster-tag ${index === 0 && state.genre === 'all' ? 'highlight' : ''}">${film.id === 'dune' ? '4K LASER' : film.id === 'interstellar' ? 'DI NUOVO AL CINEMA' : film.id === 'perfect-days' ? 'DA NON PERDERE' : film.id === 'poor-things' ? 'VISIONI D’AUTORE' : 'ORBITA REWIND'}</span><span class="poster-arrow">${icon('arrow')}</span></button><div class="film-meta"><span>${film.genre}</span><span>${film.duration} MIN · ${film.year}</span></div><h3><button class="film-title-button" data-film="${film.id}">${film.title}</button></h3><p class="film-director">di ${film.director}</p><div class="film-times">${screenings.map(s => showtimeButton(film,s)).join('')}</div><p class="film-format">${ending || (allPast ? 'OGGI GIÀ INIZIATO · SCOPRI DOMANI' : `SALA ${String(film.hall).padStart(2,'0')} · ${state.original ? 'V.O. CON SOTTOTITOLI ITA' : 'ITA / V.O. SOTTOTITOLATA'}`)}</p></article>`;
   }).join('');
   $('#film-results').textContent = filtered.length ? `${filtered.length} ${filtered.length === 1 ? 'STORIA' : 'STORIE'}. IL TUO PROSSIMO VIAGGIO.` : 'NESSUN FILM CON QUESTI FILTRI.';
   $('#program-empty').hidden = filtered.length > 0;
   const more = $('#more-films');
-  more.hidden = filtered.length <= 4;
+  more.hidden = filtered.length <= 4 || limit!==noLimit;
   more.innerHTML = `${state.expanded ? 'Mostra meno film' : 'Tutta la programmazione'} ${icon(state.expanded ? 'chevron' : 'arrow')}`;
   more.setAttribute('aria-expanded', String(state.expanded));
   syncQuickBooking();
@@ -363,13 +413,23 @@ document.addEventListener('click', event => {
   if (target.id === 'suggest-seats') { suggestAdjacentSeats();return; }
   if (target.id === 'change-booking-session') { quickState.film=state.booking.film;quickState.time=state.booking.time;syncQuickBooking();focusTicketPicker();return; }
   if (target.id === 'more-films') { const previous=state.expanded;state.expanded=!state.expanded;renderFilms();if(previous)$('#programmazione').scrollIntoView({behavior:'smooth'});return; }
-  if (target.id === 'reset-filters') { state.genre='all';state.original=false;$('#genre-filter').value='all';$('#original-filter').checked=false;renderFilms();return; }
+  if (target.id === 'reset-filters') { deadline.value=deadline.max;selectDeadline();state.genre='all';state.original=false;$('#genre-filter').value='all';$('#original-filter').checked=false;renderFilms();return; }
   if (target.id === 'booking-continue') { renderBookingForm();return; }
   if (target.id === 'booking-back') { state.booking.name=$('#booking-name').value;renderBookingSeats();return; }
   if (target.id === 'activate-club') { if(writeLocal('orbita-club-v1',true)){target.innerHTML=`Tessera demo attiva ${icon('check')}`;syncQuickBooking();showToast('Benvenuto in Orbita Club. La tariffa demo è disponibile nella prenotazione.');}else{showToast('Il browser non consente il salvataggio della tessera demo.');}return; }
   if (target.id === 'clear-local-data') { try{localStorage.removeItem('orbita-tickets-v1');localStorage.removeItem('orbita-club-v1');state.lastTicket=null;updateTicketCount();syncQuickBooking();showToast('Tutti i biglietti e la tessera demo sono stati cancellati.');}catch{showToast('Il browser non consente di cancellare i dati locali.');}return; }
   if (target.matches('.menu-toggle')) { const expanded=target.getAttribute('aria-expanded')==='true';target.setAttribute('aria-expanded',String(!expanded));target.setAttribute('aria-label',expanded?'Apri menu':'Chiudi menu');$('#mobile-nav').hidden=expanded;return; }
   if (target.closest('#mobile-nav')) { $('#mobile-nav').hidden=true;$('.menu-toggle').setAttribute('aria-expanded','false');$('.menu-toggle').setAttribute('aria-label','Apri menu'); }
+});
+deadline.addEventListener('input',()=>{
+  selectDeadline();
+  renderFilms();
+});
+$('#deadline-reset').addEventListener('click',()=>{
+  deadline.value=deadline.max;
+  deadline.focus({preventScroll:true});
+  selectDeadline();
+  renderFilms();
 });
 $('#genre-filter').addEventListener('change',event=>{state.genre=event.target.value;renderFilms();});
 $('#original-filter').addEventListener('change',event=>{state.original=event.target.checked;renderFilms();});
@@ -391,3 +451,32 @@ $('#copyright-year').textContent=String(new Date().getFullYear());
 renderDates();
 renderFilms();
 updateTicketCount();
+
+// The projection responds to a deliberate sideways gesture while scrolling stays native.
+const projection=$('.hero');
+let startPoint=null;
+projection.addEventListener('touchstart', event=>{
+  const point=event.touches[0];
+  startPoint=event.touches.length===1 ? {x:point.clientX,y:point.clientY} : null;
+},{passive:true});
+projection.addEventListener('touchcancel',()=>{startPoint=null;});
+projection.addEventListener('touchend',event=>{
+  const origin=startPoint;
+  startPoint=null;
+  if (!origin || event.touches.length) return;
+  const point=event.changedTouches[0];
+  const dx=point.clientX-origin.x,dy=point.clientY-origin.y;
+  if(Math.abs(dx)>48 && Math.abs(dx)>Math.abs(dy)*1.8) switchHero(dx<0?1:-1);
+},{passive:true});
+$('.hero-reel').addEventListener('keydown',event=>{
+  if(!['ArrowLeft','ArrowRight'].includes(event.key)) return;
+  event.preventDefault();
+  switchHero(event.key==='ArrowRight'?1:-1);
+  $('.reel-film.active').focus({preventScroll:true});
+});
+const header=$('.site-header');
+const updateHeader=()=>header.classList.toggle('opaque',scrollY>35);
+window.addEventListener('scroll',updateHeader,{passive:true});
+updateHeader();
+const dismiss=()=>$('.cinema-stage').classList.add('dismissed');
+for(const event of ['pointerdown','keydown','wheel']) window.addEventListener(event,dismiss,{once:true,passive:true});
