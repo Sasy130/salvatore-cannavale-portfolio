@@ -87,3 +87,11 @@ License: Public domain
 Source: https://commons.wikimedia.org/wiki/File:Veduta_frontale_di_capo_Miseno.JPG
 Changes: Resized and compressed for the web; responsive crops and color grading applied in the interface. Image adaptations remain available under their source license.
 
+
+GULF EDITION
+The opening seascapes (images/gulf.webp and images/gulf-portrait.webp)
+are original AI-generated editorial illustrations. They do not depict an
+operational yacht or a geographically accurate scene. The illustrated
+chart is for exploring the collection only, not for navigation.
+The destination photos retain their original attribution and licenses
+as listed at /demos/mare/credits/ and in images/attributions.json.
