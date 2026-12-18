@@ -4,6 +4,7 @@ import './style.css';
 import './experience.css';
 import './booking-design.css';
 import './editorial.css';
+import {soglia} from './soglia.js';
 import {animateBookingDesign,initBookingDesign} from './booking-design.js';
 import {initExperience,augmentTimeline} from './experience.js';
 import gsap from 'gsap';
@@ -19,7 +20,8 @@ const forceLocalDemo=new URLSearchParams(location.search).get('demo')==='1';
 const bookingService=forceLocalDemo?Promise.resolve({enabled:false,localDemo:true}):fetch('/api/casa-mia/status',{cache:'no-store',signal:AbortSignal.timeout(8000)}).then(async r=>r.status===404?{enabled:false}:r.ok?r.json():{enabled:false,unavailable:true}).catch(()=>({enabled:false,unavailable:true}));
 function useSharedBooking(){if(sharedBooking)return;sharedBooking=true;$('.booking-heading small').innerHTML='PRENOTAZIONI DIRETTE · AMBIENTE DI PROVA<br>Calendario condiviso con il proprietario. Nessun pagamento reale.';$('.status-dot').textContent='BOOKING TEST';$('#availability-form button[type=submit]').innerHTML='Verifica disponibilità <span>↗︎</span>'}
 
-let motion=localStorage.getItem('dimora-motion')!=='reduced'&&!matchMedia('(prefers-reduced-motion: reduce)').matches, timeline, context;
+function movement(){try{return localStorage.getItem('dimora-motion')}catch{return null}}
+let motion=movement()!=='reduced'&&!matchMedia('(prefers-reduced-motion: reduce)').matches, timeline, context;
 function setupMotion(){
  context?.revert();document.body.classList.toggle('reduced',!motion);$('#motion-toggle').textContent=motion?'Riduci movimento':'Attiva esperienza';
  if(!motion)return;
@@ -82,9 +84,11 @@ addEventListener('resize',()=>{
 addEventListener('scroll',()=>$('.nav').classList.toggle('scrolled',scrollY>80),{passive:true});
 function goScene(p=.2){if(motion){scrollTo({top:$('.journey').offsetTop+($('.journey').offsetHeight-innerHeight)*p,behavior:'smooth'})}else $('#story').scrollIntoView({behavior:'instant'})}
 $('#enter').onclick=e=>{e.preventDefault();goScene()};$('#scroll-cue').onclick=e=>{e.preventDefault();goScene(.08)};
-$('#motion-toggle').onclick=()=>{motion=!motion;localStorage.setItem('dimora-motion',motion?'full':'reduced');setupMotion();ScrollTrigger.refresh()};
+$('#motion-toggle').onclick=()=>{motion=!motion;try{localStorage.setItem('dimora-motion',motion?'full':'reduced')}catch{}setupMotion();ScrollTrigger.refresh()};
 const photos=[{src:'/demos/dimora-mia/assets/living.webp',name:'La luce, protagonista',alt:'Soggiorno dimostrativo con divani e materiali naturali'},{src:'/demos/dimora-mia/assets/bedroom.webp',name:'Il tuo rifugio',alt:'Camera dimostrativa con letto matrimoniale e grandi finestre'},{src:'/demos/dimora-mia/assets/terrace.webp',name:'A cielo aperto',alt:'Terrazza dimostrativa con piscina'},{src:'/demos/dimora-mia/assets/detail.webp',name:'La bellezza delle cose semplici',alt:'Dettaglio di un interno dimostrativo'}];
-let photo=0;const gallery=$('#gallery-dialog');function showPhoto(){const p=photos[photo];$('#gallery-image').src=p.src;$('#gallery-image').alt=p.alt;$('#gallery-name').textContent=p.name;$('#gallery-count').textContent=`0${photo+1} / 0${photos.length}`}
+const selectPhoto=soglia({motion:()=>motion,goScene,photos});
+document.addEventListener('dimora:scatto',e=>{if(photos[e.detail]){photo=e.detail;showPhoto()}});
+let photo=0;const gallery=$('#gallery-dialog');function showPhoto(){selectPhoto(photo);const p=photos[photo];$('#gallery-image').src=p.src;$('#gallery-image').alt=p.alt;$('#gallery-name').textContent=p.name;$('#gallery-count').textContent=`0${photo+1} / 0${photos.length}`}
 function openGallery(i=0){photo=i;showPhoto();gallery.showModal();document.body.style.overflow='hidden'}
 $$('[data-gallery]').forEach(b=>b.onclick=()=>openGallery());$$('[data-photo]').forEach(b=>b.onclick=()=>openGallery(+b.dataset.photo));
 $('#gallery-prev').onclick=()=>{photo=(photo+photos.length-1)%photos.length;showPhoto()};$('#gallery-next').onclick=()=>{photo=(photo+1)%photos.length;showPhoto()};
