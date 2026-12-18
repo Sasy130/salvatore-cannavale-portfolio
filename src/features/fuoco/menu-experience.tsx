@@ -77,8 +77,8 @@ export function MenuExperience({ initialMode = "experience" }: { initialMode?: M
     <section className="fuoco-menu-selection" aria-label="Esplora il menu">
       <div className="fuoco-menu-modebar">
         <div className="fuoco-menu-modes" role="group" aria-label="Modalità del menu">
-          <button type="button" aria-pressed={mode === "experience"} aria-controls="fuoco-experience-menu" data-mode="experience" onClick={() => setMode("experience")}><Sparkles size={16} strokeWidth={1.3} aria-hidden="true" /><span>EXPERIENCE<small>Lasciati ispirare</small></span></button>
-          <button type="button" aria-pressed={mode === "quick"} aria-controls="fuoco-quick-menu" data-mode="quick" onClick={() => setMode("quick")}><ListFilter size={16} strokeWidth={1.3} aria-hidden="true" /><span>QUICK MENU<small>Il gusto, senza attesa</small></span></button>
+          <button type="button" aria-pressed={mode === "experience"} aria-controls="fuoco-experience-menu" data-mode="experience" onClick={() => setMode("experience")}><Sparkles size={16} strokeWidth={1.3} aria-hidden="true" /><span>IN ORBITA<small>Lasciati ispirare</small></span></button>
+          <button type="button" aria-pressed={mode === "quick"} aria-controls="fuoco-quick-menu" data-mode="quick" onClick={() => setMode("quick")}><ListFilter size={16} strokeWidth={1.3} aria-hidden="true" /><span>MENU RAPIDO<small>Il gusto, senza attesa</small></span></button>
         </div>
         <p className="fuoco-menu-mode-note">{restaurant.demo ? "UN CONCEPT. TUTTO DA ASSAGGIARE." : "LA TUA PROSSIMA SCELTA."}</p>
       </div>

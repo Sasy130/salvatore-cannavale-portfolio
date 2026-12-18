@@ -1,0 +1,243 @@
+/* Fuoco. Lettering on the rim, a warm reference to a printed pizza box. */
+.fuoco-nav { background:#160f0c; }
+.fuoco-nav-links { font-size:14px; }
+.fuoco-nav-cta { font-size:11px; }
+.fuoco-brand-tagline { font-size:8px; }
+.fuoco-first-bite {
+  min-height:660px;
+  max-height:1200px;
+  padding-block: clamp(42px,5svh,85px) 91px;
+  background:linear-gradient(100deg,#170f0c 15%,#2b1009 62%,#230d09);
+}
+.fuoco-first-bite::before {
+  background:radial-gradient(ellipse at 79% 43%,#8d361a9c,transparent 58%),
+    radial-gradient(ellipse at 12% 68%,#5a240f42,transparent 65%);
+}
+.fuoco-first-bite-heading { align-self:center; padding-bottom:26px; }
+.fuoco-first-bite-eyebrow { font-size:10px; gap:14px; color:#f2d4b8; }
+.fuoco-first-bite-eyebrow>span { width:32px; height:1px; border-radius:0; background:#f49e69; }
+.fuoco-first-bite h1 {
+  font-size:clamp(100px,min(12.1vw,17.4svh),210px);
+  letter-spacing:-.042em;
+  line-height:.86;
+}
+.fuoco-first-bite-title-line { padding:.07em .17em .23em 0; margin-bottom:-.26em; }
+.fuoco-first-bite-title-line:nth-child(2) { margin-left:5.25vw; }
+.fuoco-first-bite-title-last { margin-left:0; }
+.fuoco-first-bite-title-last em { color:#ffac73; text-shadow:none; }
+.fuoco-first-bite-art {
+  width:min(59vw,91svh,1040px);
+  height:auto;
+  aspect-ratio:1;
+  top:50%;
+  translate:0 -50%;
+  right:1.75vw;
+}
+.fuoco-first-bite-orbit { inset:2%; border-color:#ffa97847; box-shadow: inset 0 0 95px #ff5a0717; }
+.fuoco-first-bite-orbit::before { inset:6.5%; border-color:#ffbf7f66; }
+.fuoco-first-bite-photo { inset:10%; box-shadow:0 12px 54px #000b; }
+.fuoco-first-bite-photo img { transform:scale(1.18) translate(-2.2%,-2.6%); }
+.fuoco-bite-lettering {
+  position:absolute;
+  inset:0;
+  height:100%;
+  width:100%;
+  fill:#f9cca6;
+  letter-spacing:2px;
+  font-size:7.5px;
+  pointer-events:none;
+}
+.fuoco-first-bite-copy { align-self:end; justify-self:start; }
+.fuoco-first-bite-copy>p { font-size:15px; line-height:1.6; color:#eed9c9; }
+.fuoco-first-bite-actions { gap:28px; margin-top:23px; }
+.fuoco-first-bite-actions .fuoco-button { border-radius:2px; padding:16px 27px; font-size:12px; }
+.fuoco-first-bite-quick { font-size:11px; }
+.fuoco-first-bite-bottom { font-size:10px; letter-spacing:.16em; bottom:17px; }
+.fuoco .fuoco-seal {
+  position:absolute;
+  z-index:2;
+  bottom:11%;
+  left:9%;
+  display:grid;
+  place-items:center;
+  width:clamp(110px,21%,182px);
+  aspect-ratio:1;
+  background:#b92814;
+  border-radius:50%;
+  box-shadow:0 6px 26px #24090046;
+  color:#fff2df;
+  border:3px solid #ca351f;
+  transition:transform .35s ease,background .25s ease;
+}
+.fuoco-seal svg:first-child { position:absolute; inset:0; width:100%; height:100%; fill:currentColor; font:500 10px "DM Sans",sans-serif; letter-spacing:2.1px; }
+.fuoco-seal svg:last-child { width:36%; height:36%; }
+.fuoco-seal:is(:focus-visible,:hover) { transform:scale(1.075); background:#a11f11; }
+.fuoco-seal:active { transform:scale(.97); }
+.fuoco-seal:focus-visible { outline-color:var(--cream); }
+
+body.fuoco:has(.fuoco-taste[open]) { overflow:hidden; }
+.fuoco-taste {
+  margin:auto;
+  width:min(1120px,91vw);
+  max-width:none;
+  max-height:92dvh;
+  background:var(--cream);
+  color:#291810;
+  padding:0;
+  border:0;
+  overscroll-behavior:contain;
+}
+.fuoco-taste::backdrop { background:#100604db; }
+.fuoco-taste-paper { display:grid; grid-template-columns:1fr 1fr; position:relative; }
+.fuoco .fuoco-taste-close {
+  position:absolute;
+  z-index:3;
+  top:18px;
+  right:18px;
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  background:var(--cream);
+  color:var(--coal);
+  display:grid;
+  place-items:center;
+  border:1px solid #856e564d;
+}
+.fuoco-taste-close:hover { background:#e9d8c3; }
+.fuoco-taste-images {
+  isolation:isolate;
+  position:relative;
+  background:#21130b;
+  overflow:hidden;
+  touch-action:pan-y pinch-zoom;
+}
+.fuoco-taste-scene { position:absolute; inset:0; opacity:0; display:grid; place-items:center; color:var(--cream); }
+.fuoco-taste-scene[data-active=true] { z-index:1; opacity:1; }
+.fuoco-taste-scene img { object-position:50% 65%; }
+.fuoco-taste-count {
+  position:absolute;
+  z-index:2;
+  left:26px;
+  top:26px;
+  font-size:11px;
+  letter-spacing:.16em;
+  color:white;
+  padding:8px 13px;
+  background:#150c077d;
+  border:1px solid #fff4;
+  border-radius:40px;
+}
+.fuoco-taste-content { padding:clamp(64px,6vw,88px) clamp(28px,4vw,70px) clamp(40px,5vw,65px); min-width:0; }
+.fuoco-taste-content>p { font-size:11px; color:#842319; text-transform:uppercase; letter-spacing:.15em; font-weight:500; }
+.fuoco-taste-content h2 { font-size:clamp(44px,5.6vw,80px); margin:12px 0 28px; line-height:.97; }
+.fuoco-taste-content em { color:#a3301e; }
+.fuoco-flavors { display:flex; gap:8px; }
+.fuoco-flavors button {
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:6px;
+  min-height:77px;
+  border:1px solid #9b8366;
+  border-radius:3px;
+  font-size:14px;
+  font-weight:500;
+  transition:background .3s,color .3s,border-color .3s;
+}
+.fuoco-flavors button[aria-pressed=true] { color:#fff5e8; }
+.fuoco-flavors button[aria-pressed=false]:hover { background:#eadac7; }
+.fuoco-taste-result {
+  margin-block:28px 22px;
+  padding-top:24px;
+  border-top:1px solid #56331c40;
+}
+.fuoco-taste-content h3 { font-size:clamp(44px,4.35vw,64px); letter-spacing:-.046em; line-height:1; }
+.fuoco-taste-result p { min-height:3.3em; font-size:15px; line-height:1.65; margin-top:13px; color:#563e2e; }
+.fuoco-taste-result span { display:flex; align-items:center; justify-content:space-between; margin-top:17px; font-size:13px; }
+.fuoco-taste-result strong { font-weight:500; font-size:18px; }
+.fuoco a.fuoco-taste-link {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#251710;
+  color:var(--cream);
+  font-size:15px;
+  padding:16px 20px;
+}
+.fuoco-taste-content small { display:block; font-size:12px; margin-top:15px; color:#6b5245; }
+.fuoco .fuoco-taste :focus-visible { outline-color:#a22314; outline-offset:3px; }
+
+@media (min-width:761px) and (max-width:1100px) {
+  .fuoco-first-bite-art { right:-4vw; width:63vw; }
+  .fuoco-first-bite h1 { font-size:12vw; }
+  .fuoco .fuoco-seal { left:22%; }
+}
+@media (max-width:760px) {
+  .fuoco-first-bite { min-height:calc(100svh - 80px); padding:clamp(26px,4svh,50px) 24px 23px; max-height:none; }
+  .fuoco-first-bite-heading { padding:0; }
+  .fuoco-first-bite-eyebrow { margin-bottom:18px!important; font-size:9px; gap:11px; }
+  .fuoco-first-bite h1 { font-size:clamp(58px,min(18.5vw,9.3svh),92px); }
+  .fuoco-first-bite-title-line:nth-child(2) { margin-left:7vw; }
+  .fuoco-first-bite-title-last { margin-left:0; }
+  .fuoco-first-bite-art {
+    width:min(100vw,51svh,505px);
+    height:auto;
+    right:auto;
+    top:auto;
+    translate:11% 0;
+    margin:-12vw 0 -18px;
+    align-self:center;
+  }
+  .fuoco .fuoco-seal { width:clamp(98px,27%,126px); bottom:17%; left:0; }
+  .fuoco-bite-lettering { font-size:10px; }
+  .fuoco-first-bite-copy { margin-top:auto; }
+  .fuoco-first-bite-copy>p { display:none; }
+  .fuoco-first-bite-actions { margin-top:24px; gap:20px; justify-content:space-between; }
+  .fuoco-first-bite-actions .fuoco-button { font-size:11px; padding:14px 18px; gap:14px; }
+  .fuoco-first-bite-quick { font-size:10px; gap:7px; }
+  .fuoco-first-bite-bottom { margin-top:8px; font-size:9px; align-self:center; }
+  .fuoco-first-bite-bottom a { gap:12px; }
+  .fuoco-taste { width:min(100%,520px); max-height:100dvh; }
+  .fuoco-taste-paper { display:block; }
+  .fuoco-taste-images { height:clamp(170px,33dvh,350px); }
+  .fuoco-taste-content { padding:25px 24px; }
+  .fuoco-taste-content>p { font-size:10px; }
+  .fuoco-taste-content h2 { font-size:clamp(41px,12vw,62px); margin:6px 0 21px; }
+  .fuoco-flavors button { min-height:68px; font-size:13px; }
+  .fuoco-taste-content h3 { font-size:48px; }
+  .fuoco-taste-result { margin-block:22px 18px; padding-top:18px; }
+  .fuoco-taste-result p { font-size:14px; margin-top:10px; min-height:3.3em; }
+  .fuoco-taste-result span { margin-top:12px; }
+}
+@media(max-width:365px) {
+  .fuoco-first-bite { padding-inline:18px; }
+  .fuoco-first-bite-actions { gap:15px; }
+  .fuoco-first-bite-actions .fuoco-button { padding:12px; font-size:10px; gap:10px; }
+  .fuoco-first-bite-quick { font-size:9px; }
+  .fuoco-taste-content { padding:20px 16px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .fuoco-seal svg:first-child { animation:fuoco-stamp 4.8s cubic-bezier(.15,.55,.3,1) both; }
+  .fuoco-seal:hover svg:first-child { animation-play-state:paused; }
+  .fuoco-taste[open] .fuoco-taste-paper { animation:fuoco-print .5s cubic-bezier(.18,.75,.1,1) both; }
+  .fuoco-taste-scene[data-active=true] { animation:fuoco-unfold .75s cubic-bezier(.2,.8,.25,1) both; }
+  .fuoco-taste-scene[data-active=false] { transition:opacity .01s linear .78s; }
+  .fuoco-taste-result>div { animation:fuoco-print .45s cubic-bezier(.18,.75,.1,1) both; }
+  @keyframes fuoco-stamp { from { rotate:-140deg; } to { rotate:0deg; } }
+  @keyframes fuoco-unfold {
+    from { clip-path:circle(0% at 91% 81%); transform:scale(1.07) rotate(-4deg); }
+    to { clip-path:circle(132% at 91% 81%); transform:none; }
+  }
+  @keyframes fuoco-print {
+    from { opacity:0; transform:translateY(17px); }
+    to { opacity:1; transform:none; }
+  }
+}
+@media (max-width:760px){
+  .fuoco-bite-lettering { rotate:55deg; }
+  .fuoco-first-bite-art { margin-top:-8vw; }
+  .fuoco-first-bite-photo img { transform:scale(1.23) translate(-2.2%,-2.6%); }
+  .fuoco-first-bite-actions { margin-top:14px; }
+}

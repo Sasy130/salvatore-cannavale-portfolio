@@ -12,6 +12,7 @@ import "@fontsource/dm-sans/500.css";
 import "./globals.css";
 import "@/features/fuoco/restaurant-pages.css";
 import "@/features/fuoco/creative-home.css";
+import "@/features/fuoco/taste.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(restaurant.siteUrl),
@@ -30,5 +31,5 @@ export const metadata: Metadata = {
 
 export default function FuocoLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const schema = restaurantSchema();
-  return <html lang="it"><body id="top" className="fuoco"><a className="fuoco-skip-link" href="#main-content">Vai al contenuto</a><Motion><Navigation />{children}<Footer /></Motion>{schema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />}</body></html>;
+  return <html lang="it" data-scroll-behavior="smooth"><body id="top" className="fuoco"><a className="fuoco-skip-link" href="#main-content">Vai al contenuto</a><Motion><Navigation />{children}<Footer /></Motion>{schema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />}</body></html>;
 }

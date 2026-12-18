@@ -7,6 +7,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { fuocoPaths } from "./restaurant";
 import { Photo } from "./ui";
+import { Taste } from "./taste";
 
 export function Hero() {
   const scope = useRef<HTMLElement>(null);
@@ -58,18 +59,19 @@ export function Hero() {
 
   return <section ref={scope} id="home" className="fuoco-first-bite" aria-labelledby="hero-title">
     <div className="fuoco-first-bite-heading">
-      <p className="fuoco-first-bite-eyebrow"><span />L’ARTE DELLA PIZZA. IL PIACERE DI SCOPRIRLA.</p>
-      <h1 id="hero-title" aria-label="IL FUOCO HA UN SAPORE."><span className="fuoco-first-bite-title-line"><span>IL FUOCO</span></span><span className="fuoco-first-bite-title-line"><span>HA UN</span></span><span className="fuoco-first-bite-title-line fuoco-first-bite-title-last"><span><em>SAPORE.</em></span></span></h1>
+      <p className="fuoco-first-bite-eyebrow"><span />PIZZA ARTIGIANALE ITALIANA</p>
+      <h1 id="hero-title" aria-label="IL FUOCO HA UN SAPORE."><span className="fuoco-first-bite-title-line"><span>Il fuoco</span></span><span className="fuoco-first-bite-title-line"><span>ha un</span></span><span className="fuoco-first-bite-title-line fuoco-first-bite-title-last"><span><em>sapore.</em></span></span></h1>
     </div>
     <div className="fuoco-first-bite-art">
       <span className="fuoco-first-bite-orbit" aria-hidden="true" />
-      <span className="fuoco-first-bite-orbit-label" aria-hidden="true">FARINA · ACQUA · PASSIONE</span>
+      <svg className="fuoco-bite-lettering" viewBox="0 0 500 500" aria-hidden="true">
+        <defs><path id="fuoco-dial" d="M250 250m-226 0a226 226 0 1 1 452 0a226 226 0 1 1 -452 0"/></defs>
+        <text><textPath href="#fuoco-dial" startOffset="7%">FARINA　 /　 ACQUA　 /　 PASSIONE</textPath></text>
+      </svg>
       <div className="fuoco-first-bite-photo"><Photo file="hero.webp" alt="Pizza napoletana con pomodoro, mozzarella e basilico, fotografia di repertorio" sizes="(max-width: 760px) 105vw, 62vw" preload /></div>
-      <span className="fuoco-first-bite-cross fuoco-first-bite-cross-top" aria-hidden="true">+</span>
-      <span className="fuoco-first-bite-cross fuoco-first-bite-cross-bottom" aria-hidden="true">+</span>
-      <span className="fuoco-first-bite-photo-caption">01 / IL PRIMO MORSO</span>
+      <Taste />
     </div>
-    <div className="fuoco-first-bite-copy"><p>Impasto, passione e tradizione.<br />Una storia da scoprire, un morso alla volta.</p><div className="fuoco-first-bite-actions"><Link className="fuoco-button fuoco-button-red" href={fuocoPaths.menu}>ENTRA NEL LIVING MENU<ArrowUpRight size={18} aria-hidden="true" /></Link><Link className="fuoco-first-bite-quick" href={`${fuocoPaths.menu}?view=quick`}>MENU RAPIDO<ArrowUpRight size={16} aria-hidden="true" /></Link></div></div>
-    <div className="fuoco-first-bite-bottom"><a href="#storia">IL BUONO COMINCIA DA UN GESTO<ArrowDown size={17} aria-hidden="true" /></a><span><Flame size={17} strokeWidth={1} aria-hidden="true" />THE LIVING MENU · ITALIAN SOUL</span></div>
+    <div className="fuoco-first-bite-copy"><p>Pomodoro, basilico, il profumo del forno.<br />Lasciati guidare dal primo morso.</p><div className="fuoco-first-bite-actions"><Link className="fuoco-button fuoco-button-red" href={fuocoPaths.menu}>ESPLORA IL MENU<ArrowUpRight size={18} aria-hidden="true" /></Link><Link className="fuoco-first-bite-quick" href={`${fuocoPaths.menu}?view=quick`}>MENU RAPIDO<ArrowUpRight size={16} aria-hidden="true" /></Link></div></div>
+    <div className="fuoco-first-bite-bottom"><a href="#storia">SCOPRI IL RITUALE<ArrowDown size={17} aria-hidden="true" /></a><span><Flame size={17} strokeWidth={1} aria-hidden="true" />L’ARTE DI STARE A TAVOLA</span></div>
   </section>;
 }

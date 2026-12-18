@@ -103,7 +103,7 @@ export function Intro() {
       <div className="fuoco-intro-glow" aria-hidden="true" />
       <div className="fuoco-intro-sweep" aria-hidden="true" />
       <span className="fuoco-intro-spark" aria-hidden="true" />
-      <span className="fuoco-intro-edition" aria-hidden="true">00 / THE IGNITION</span>
+      <span className="fuoco-intro-edition" aria-hidden="true">00 / LA SCINTILLA</span>
       <div className="fuoco-intro-brand" aria-hidden="true">
         {restaurant.logoImage ? <Image src={restaurant.logoImage} width={34} height={48} alt="" /> : <Flame strokeWidth={1} />}
         <span className="fuoco-intro-brand-word">{Array.from(restaurant.name).map((letter, index) => <span className="fuoco-intro-brand-letter" key={`${letter}-${index}`}>{letter}</span>)}</span>
