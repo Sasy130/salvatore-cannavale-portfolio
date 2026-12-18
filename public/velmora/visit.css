@@ -75,3 +75,13 @@ body[data-visit=playing] .vignette{background:linear-gradient(180deg,#031823bd,t
  #chapter-description,.interior #chapter-description{font-size:11px}
  .model-caption{display:none}
 }
+/* Frecce indipendenti dalla copertura dei caratteri di sistema. */
+#atelier-toggle span, .enter span {
+  position:relative;display:inline-block;width:.65em;height:.65em;
+  overflow:hidden;text-indent:120%;white-space:nowrap;flex-shrink:0;
+  border-top:1.3px solid currentColor;border-right:1.3px solid currentColor;
+}
+#atelier-toggle span::after, .enter span::after {
+  content:"";position:absolute;inset:0 0 auto auto;width:142%;height:1.3px;
+  transform-origin:right top;transform:rotate(-45deg);background:currentColor;
+}
