@@ -11,47 +11,88 @@
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/fonts.css"><link rel="stylesheet" href="./style.css">
   <link rel="preload" href="./assets/hero.webp" as="image">
-  <link rel="stylesheet" href="./organizer.css"><script src="./app.js" defer></script><script src="./organizer.js" defer></script>
+  <link rel="stylesheet" href="./organizer.css"><link rel="stylesheet" href="./match.css"><script src="./app.js" defer></script><script src="./organizer.js" defer></script><script src="./match.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Vai al contenuto</a>
-  <div class="demo-strip"><span class="status-dot"></span> SITO DIMOSTRATIVO <span class="demo-separator">/</span> Nessuna prenotazione o pagamento reale</div>
-  <header class="header">
-    <a class="brand" href="#" aria-label="Fuorigioco, inizio"><svg viewBox="0 0 38 38" aria-hidden="true"><path d="M5 4h28v30H5zM5 19h28M19 4v30"/><circle cx="19" cy="19" r="7"/></svg>FUORIGIOCO<span class="brand-dot">FC</span></a>
+  <header class="header wrap">
+    <a class="brand" href="#" title="Fuorigioco FC, inizio"><svg viewBox="0 0 38 38" aria-hidden="true"><path fill="currentColor" stroke="none" d="M0 35 9 3H38L36 10H16L14.6 15H31L29 22H12.6L9 35H0ZM14 35 17 25H26L23 35H14Z"/></svg>FUORIGIOCO<span class="brand-dot">FC</span></a>
     <button class="menu-toggle" aria-label="Apri menu" aria-expanded="false" aria-controls="navigation"><span></span><span></span></button>
-    <nav id="navigation" aria-label="Menu principale"><a href="#campi">I campi</a><a href="#organizza">Organizza la partita</a><a href="#club">Il club</a><a class="button small" href="#prenota">Trova il tuo campo <span aria-hidden="true">↗</span></a></nav>
+    <nav id="navigation" aria-label="Menu principale"><a href="#campi">I campi</a><a href="#organizza">La panchina</a><a href="#club">Il club</a><a class="button small" href="#prenota">Prenota il campo <span aria-hidden="true">↗</span></a></nav>
   </header>
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <img class="hero-image" src="./assets/hero.webp" alt="Un pallone sul campo illuminato, pronto per una partita serale" width="1672" height="941" fetchpriority="high">
+      <div class="arena" aria-hidden="true">
+        <div class="camera">
+          <img class="hero-image" src="./assets/hero.webp" alt="" width="1672" height="941" fetchpriority="high">
+          <svg class="chalk" viewBox="0 0 1672 941" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+            <defs>
+              <mask id="fg-flight" maskUnits="userSpaceOnUse" x="940" y="215" width="650" height="450">
+                <path class="arc" d="M1250 577C953 527 1082 277 1458 400" stroke="white" pathLength="1" stroke-dasharray="1" stroke-width="16"/>
+              </mask>
+            </defs>
+            <g class="curve">
+              <path d="M1250 577C953 527 1082 277 1458 400" stroke-dasharray="14 18" mask="url(#fg-flight)"/>
+              <path class="end" d="M1415 365Q1437 389 1458 400L1413 405"/>
+            </g>
+            <path class="flick" d="M1034 408l-34 -33m1 37l27 -38M1138 310l24 -33m-31 2l36 32"/>
+          </svg>
+        </div>
+      </div>
       <div class="hero-shade"></div>
       <div class="hero-content wrap">
-        <p class="eyebrow hero-eyebrow"><span class="tiny-cross">✳</span> IL CALCIO DI SEMPRE. IL TUO PROSSIMO MATCH.</p>
-        <h1 id="hero-title">IL GRUPPO C’È.<br>MANCA SOLO<br><span>IL CAMPO.</span><span class="title-arrow" aria-hidden="true">↗</span></h1>
-        <p class="hero-description">Campo, squadra, arbitro e terzo tempo.<br>La prossima partita si organizza qui.</p>
-        <a class="hero-link" href="#campi">Scopri dove si gioca <span aria-hidden="true">↓</span></a>
+        <p class="eyebrow hero-eyebrow"><span aria-hidden="true"></span> Calcio a 3, 5 e 7</p>
+        <h1 id="hero-title"><span><b>IL GRUPPO C’È.</b></span> <span><b>MANCA SOLO</b></span> <span><b>IL CAMPO.</b></span></h1>
+        <a class="hero-link" href="#campi"><span class="down" aria-hidden="true">↓</span> Quale campo fa per voi?</a>
       </div>
-      <div class="hero-stamp" aria-hidden="true"><span>DAL FISCHIO</span><strong>AL TERZO<br>TEMPO.</strong><span>IL BELLO È GIOCARE ↗</span></div>
       <form id="quick-form" class="quick-book wrap" aria-label="Ricerca rapida campo">
-        <label><span>01 / COME GIOCHIAMO?</span><select id="quick-field"><option value="5">Calcio a 5</option><option value="3">Calcio a 3</option><option value="7">Calcio a 7</option></select></label>
-        <label><span>02 / QUANDO?</span><input type="date" id="quick-date" required aria-label="Data della partita"></label>
-        <button class="button" type="submit">Vedi gli orari <span aria-hidden="true">↗</span></button>
+        <div class="quick-type">
+          <label for="quick-field"><span id="format-label">Formato</span></label>
+          <select id="quick-field" aria-labelledby="format-label"><option value="5">Calcio a 5</option><option value="3">Calcio a 3</option><option value="7">Calcio a 7</option></select>
+          <div class="quick-choices" role="group" aria-labelledby="format-label" hidden>
+            <button type="button" data-quick="3" aria-pressed="false" aria-label="3 VS 3">3 <span>VS</span> 3</button>
+            <button type="button" data-quick="5" aria-pressed="true" aria-label="5 VS 5">5 <span>VS</span> 5</button>
+            <button type="button" data-quick="7" aria-pressed="false" aria-label="7 VS 7">7 <span>VS</span> 7</button>
+          </div>
+        </div>
+        <label class="date-entry"><span>Data della partita</span><input type="date" id="quick-date" required aria-label="Data della partita"><b aria-hidden="true" id="friendly-date"></b></label>
+        <button class="button" type="submit">Trova orari <span aria-hidden="true">↗</span></button>
       </form>
-      <p class="hero-footnote wrap">3 FORMATI. UN’UNICA PASSIONE. <span>DISPONIBILITÀ E PREZZI DI ESEMPIO</span></p>
+      <p class="hero-footnote wrap"><span><i class="status-dot"></i> SITO DIMOSTRATIVO</span><span>Nessuna prenotazione o pagamento reale</span></p>
     </section>
-    <div class="ticker" aria-hidden="true"><div>POCHE CHAT. PIÙ PARTITE. <span>✳</span> IL TUO POSTO È IN CAMPO. <span>✳</span> POCHE CHAT. PIÙ PARTITE. <span>✳</span> IL TUO POSTO È IN CAMPO. <span>✳</span></div></div>
     <section id="campi" class="fields section-pad wrap">
       <div class="section-top reveal"><p class="eyebrow"><span class="section-number">01</span> SCEGLI IL TUO GIOCO</p><span class="micro">IL CAMPO GIUSTO CAMBIA LA PARTITA.</span></div>
-      <div class="section-heading reveal"><h2>STESSA PASSIONE.<br><span class="muted">TRE MODI DI GIOCARLA.</span></h2><p>La sfida stretta, il classico tra amici o il campo per pensare in grande. Qui c’è spazio per la tua squadra.</p></div>
-      <div class="field-grid">
-        <article class="field-card reveal"><div class="field-photo"><img src="./assets/field-3.jpg" alt="Pallone sull’erba di un campo da calcio" width="1000" height="667" loading="lazy"><span class="field-number">3<span>VS</span>3</span><span class="photo-tag">RITMO ALTO</span></div><div class="field-body"><p class="field-type">CALCIO A 3 <span>01 /</span></p><h3>LA GABBIA</h3><p>Pochi metri, tante giocate. Il formato per chi non vuole fermarsi mai.</p><div class="field-specs"><span>6 giocatori</span><span>60 minuti</span><span>Outdoor</span></div><div class="field-bottom"><p><strong>36 €</strong><span>/ campo · 6 € a testa</span></p><button class="round-button" data-field="3" aria-label="Scegli il campo da calcio a 3">↗</button></div></div></article>
-        <article class="field-card reveal"><div class="field-photo"><img src="./assets/field-5.jpg" alt="Vista dall’alto delle linee e del cerchio di centrocampo" width="1000" height="667" loading="lazy"><span class="field-number">5<span>VS</span>5</span><span class="photo-tag lime-tag">IL GRANDE CLASSICO</span></div><div class="field-body"><p class="field-type">CALCIO A 5 <span>02 /</span></p><h3>IL CLASSICO</h3><p>La partita della settimana. Quella che inizia nella chat e finisce ai rigori.</p><div class="field-specs"><span>10 giocatori</span><span>60 minuti</span><span>Outdoor</span></div><div class="field-bottom"><p><strong>60 €</strong><span>/ campo · 6 € a testa</span></p><button class="round-button" data-field="5" aria-label="Scegli il campo da calcio a 5">↗</button></div></div></article>
-        <article class="field-card reveal"><div class="field-photo"><img src="./assets/field-7.jpg" alt="Ampio campo da calcio verde con le tribune sullo sfondo" width="1000" height="667" loading="lazy"><span class="field-number">7<span>VS</span>7</span><span class="photo-tag">PIÙ SPAZIO, PIÙ GIOCO</span></div><div class="field-body"><p class="field-type">CALCIO A 7 <span>03 /</span></p><h3>IL GRANDE</h3><p>Allarga il gioco. Per le squadre che hanno ancora un passaggio da inventare.</p><div class="field-specs"><span>14 giocatori</span><span>60 minuti</span><span>Outdoor</span></div><div class="field-bottom"><p><strong>84 €</strong><span>/ campo · 6 € a testa</span></p><button class="round-button" data-field="7" aria-label="Scegli il campo da calcio a 7">↗</button></div></div></article>
+      <div class="section-heading reveal"><h2>QUANTI SIETE?</h2><p>Conta anche chi parte in panchina. Ti suggeriamo il campo e calcoliamo le quote.</p></div>
+      <div id="playbook">
+        <div id="tactics" hidden>
+          <div class="result-line">
+            <label for="attendance">Giocatori</label>
+            <div class="tally"><button type="button" aria-label="Togli una persona" data-adjust="-1">−</button><output for="attendance" id="squad-size">10</output><button type="button" aria-label="Aggiungi una persona" data-adjust="1">+</button></div>
+          </div>
+          <input type="range" min="6" max="18" value="10" id="attendance">
+          <div class="chalk-pitch" aria-hidden="true">
+            <svg viewBox="0 0 420 224" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="10" y="12" width="400" height="200"/><path d="M210 12v200M10 58h54v108H10M410 58h-54v108H410M10 85h19v54H10M410 85h-19v54h19M64 89q22 23 0 46M356 89q-22 23 0 46M10 18q6 0 6-6M10 206q6 0 6 6M410 18q-6 0 -6-6M410 206q-6 0 -6 6"/><circle cx="210" cy="112" r="32"/><circle cx="210" cy="112" r="2" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="bench"><span id="starters">10 in campo</span><span id="reserve-count">Nessun cambio</span><span class="reserves" aria-hidden="true"></span></div>
+        </div>
+        <div class="field-choices" hidden role="group" aria-label="Prova i formati a squadre complete">
+          <button type="button" data-preview="3" aria-pressed="false">3 contro 3</button>
+          <button type="button" data-preview="5" aria-pressed="true">5 contro 5</button>
+          <button type="button" data-preview="7" aria-pressed="false">7 contro 7</button>
+        </div>
+        <div class="field-grid">
+        <article class="field-card reveal"><div class="field-photo"><img src="./assets/field-3.jpg" alt="Pallone sull’erba di un campo da calcio" width="1000" height="667" loading="lazy"><span class="field-number">3<span>VS</span>3</span><span class="photo-tag">RITMO ALTO</span></div><div class="field-body"><p class="field-type">CALCIO A 3 <span>01 /</span></p><h3>LA GABBIA</h3><p>Pochi metri, tante giocate. Il formato per chi non vuole fermarsi mai.</p><div class="field-specs"><span>6 giocatori</span><span>60 minuti</span><span>All’aperto</span></div><div class="field-bottom"><p><strong>36 €</strong><span>/ campo · 6 € a testa</span></p><button class="round-button" data-field="3" aria-label="Scegli il campo da calcio a 3">↗</button></div></div></article>
+        <article class="field-card reveal"><div class="field-photo"><img src="./assets/field-5.jpg" alt="Vista dagli spalti di uno stadio durante una partita" width="1000" height="667" loading="lazy"><span class="field-number">5<span>VS</span>5</span><span class="photo-tag lime-tag">IL GRANDE CLASSICO</span></div><div class="field-body"><p class="field-type">CALCIO A 5 <span>02 /</span></p><h3>IL CLASSICO</h3><p>La partita della settimana. Quella che inizia nella chat e finisce ai rigori.</p><div class="field-specs"><span>10 giocatori</span><span>60 minuti</span><span>All’aperto</span></div><div class="field-bottom"><p><strong>60 €</strong><span>/ campo · 6 € a testa</span></p><button class="round-button" data-field="5" aria-label="Scegli il campo da calcio a 5">↗</button></div></div></article>
+        <article class="field-card reveal"><div class="field-photo"><img src="./assets/field-7.jpg" alt="Dettaglio della linea laterale sul prato" width="1000" height="667" loading="lazy"><span class="field-number">7<span>VS</span>7</span><span class="photo-tag">PIÙ SPAZIO, PIÙ GIOCO</span></div><div class="field-body"><p class="field-type">CALCIO A 7 <span>03 /</span></p><h3>IL GRANDE</h3><p>Allarga il gioco. Per le squadre che hanno ancora un passaggio da inventare.</p><div class="field-specs"><span>14 giocatori</span><span>60 minuti</span><span>All’aperto</span></div><div class="field-bottom"><p><strong>84 €</strong><span>/ campo · 6 € a testa</span></p><button class="round-button" data-field="7" aria-label="Scegli il campo da calcio a 7">↗</button></div></div></article>
+        </div>
+        <p id="quote-live" role="status" class="sr-only"></p>
       </div><p class="section-note">Campi, servizi e tariffe illustrano il concept FUORIGIOCO e non rappresentano una struttura reale. Le immagini sono illustrative.</p>
     </section>
     <section id="prenota" class="booking-section section-pad">
       <div class="wrap"><div class="section-top reveal"><p class="eyebrow"><span class="section-number">02</span> PASSA DAL “CI SIAMO?” AL “SI GIOCA”.</p><span class="demo-badge">PRENOTAZIONE DEMO</span></div>
-        <div class="section-heading reveal"><h2>LA PROSSIMA PARTITA<br><span class="lime-text">PARTE DA QUI.</span></h2><p>Scegli il formato, trova il tuo orario e prepara la formazione. Tre passaggi, zero messaggi infiniti.</p></div>
+        <div class="section-heading reveal"><h2>LA PROSSIMA PARTITA<br><span class="lime-text">PARTE DA QUI.</span></h2><p>Scegli il formato, trova il tuo orario e prepara la formazione. Dividi le spese e aggiungi i servizi che vuoi.</p></div>
         <div class="booking-layout">
           <div class="booking-picker"><div class="picker-line"><h3>01 <span>Il tuo campo</span></h3></div><div class="field-tabs" role="group" aria-label="Tipo di campo"><button data-pick="3" aria-pressed="false">3 <span>contro</span> 3</button><button data-pick="5" aria-pressed="true">5 <span>contro</span> 5</button><button data-pick="7" aria-pressed="false">7 <span>contro</span> 7</button></div>
           <div class="match-options"><label>Durata della partita<select id="match-duration"><option value="60">60 minuti</option><option value="90">90 minuti</option><option value="120">120 minuti</option></select></label><label>Che partita è?<select id="match-kind"><option value="Amichevole">Amichevole tra amici</option><option value="Allenamento">Allenamento</option><option value="Sfida di campionato">Sfida di campionato</option></select></label></div><div class="picker-line date-title"><h3>02 <span>Il giorno giusto</span></h3><label class="date-control">Altra data <input type="date" id="booking-date" required aria-label="Scegli un’altra data"></label></div><div class="week-controls"><button id="prev-week" class="week-arrow" aria-label="Settimana precedente">←</button><p id="week-label"></p><button id="next-week" class="week-arrow" aria-label="Settimana successiva">→</button></div><div id="date-grid" class="date-grid" role="group" aria-label="Giorno della partita"></div>
@@ -67,7 +108,7 @@
             </div></details><p class="slot-note">Pallone gara, luci e spogliatoi inclusi nel concept. Tutti i servizi e i prezzi sono di esempio; non viene effettuato alcun ordine.</p>
           </div>
           </div>
-          <aside class="match-summary" aria-labelledby="summary-title"><div class="summary-top"><span>IL TUO MATCH</span><svg viewBox="0 0 38 38" aria-hidden="true"><path d="M5 4h28v30H5zM5 19h28M19 4v30"/><circle cx="19" cy="19" r="7"/></svg></div><h3 id="summary-title">IL CLASSICO</h3><p id="summary-format">CALCIO A 5 · 10 GIOCATORI</p><div class="mini-pitch" aria-hidden="true"><div class="pitch-center"></div><div class="pitch-goal left-goal"></div><div class="pitch-goal right-goal"></div><span>F</span><div class="pitch-dot"></div></div><dl class="summary-details"><div><dt>Quando</dt><dd id="summary-date"></dd></div><div><dt>Orario</dt><dd id="summary-time">Scegli un orario</dd></div><div><dt>Durata</dt><dd id="summary-duration">60 minuti</dd></div></dl><div id="summary-costs" class="summary-costs"></div><label class="split-control">Dividi tra <span><input id="split-people" type="number" min="1" max="40" value="10" inputmode="numeric" aria-label="Numero di persone tra cui dividere il costo"> persone</span></label><div class="summary-price"><span>Totale partita<small id="summary-person">6 € a giocatore</small></span><strong id="summary-price">60 €</strong></div><button id="continue-booking" class="button" disabled>Seleziona un orario <span aria-hidden="true">↗</span></button><a class="summary-organizer" href="#organizza">Prepara formazioni e convocati <span aria-hidden="true">↗</span></a><p class="summary-disclaimer">È una prova: nessun campo viene riservato e non viene richiesto alcun pagamento.</p></aside>
+          <aside class="match-summary" aria-labelledby="summary-title"><div class="summary-top"><span>IL TUO MATCH</span><svg viewBox="0 0 38 38" aria-hidden="true"><path fill="currentColor" stroke="none" d="M0 35 9 3H38L36 10H16L14.6 15H31L29 22H12.6L9 35H0ZM14 35 17 25H26L23 35H14Z"/></svg></div><h3 id="summary-title">IL CLASSICO</h3><p id="summary-format">CALCIO A 5 · 10 GIOCATORI</p><div class="mini-pitch" aria-hidden="true"><div class="pitch-center"></div><div class="pitch-goal left-goal"></div><div class="pitch-goal right-goal"></div><span>F</span><div class="pitch-dot"></div></div><dl class="summary-details"><div><dt>Quando</dt><dd id="summary-date"></dd></div><div><dt>Orario</dt><dd id="summary-time">Scegli un orario</dd></div><div><dt>Durata</dt><dd id="summary-duration">60 minuti</dd></div></dl><div id="summary-costs" class="summary-costs"></div><label class="split-control">Dividi tra <span><input id="split-people" type="number" min="1" max="40" value="10" inputmode="numeric" aria-label="Numero di persone tra cui dividere il costo"> persone</span></label><div class="summary-price"><span>Totale partita<small id="summary-person">6 € a giocatore</small></span><strong id="summary-price">60 €</strong></div><button id="continue-booking" class="button" disabled>Seleziona un orario <span aria-hidden="true">↗</span></button><a class="summary-organizer" href="#organizza">Prepara formazioni e convocati <span aria-hidden="true">↗</span></a><p class="summary-disclaimer">È una prova: nessun campo viene riservato e non viene richiesto alcun pagamento.</p></aside>
         </div>
       </div>
     </section>

@@ -62,10 +62,14 @@
     for (let index = 0; index < 7; index++) {
       const day = addDays(start, index); const button = document.createElement('button');
       button.type = 'button'; button.className = 'date-button'; button.dataset.date = day; button.disabled = day > lastDate;
-      button.setAttribute('aria-pressed', String(day === state.date)); button.setAttribute('aria-label', formatDate(day, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
+      button.setAttribute('aria-pressed', String(day === state.date)); 
       const weekday = document.createElement('span'); weekday.textContent = day === today ? 'Oggi' : formatDate(day, { weekday: 'short' }).replace('.', '');
       const number = document.createElement('strong'); number.textContent = formatDate(day, { day: 'numeric' });
       button.append(weekday, number);
+      const month = document.createElement('span');
+      month.className = 'sr-only';
+      month.textContent = ' ' + formatDate(day, { month: 'long', year: 'numeric' });
+      button.append(month);
       button.addEventListener('click', () => { state.date = day; state.time = null; syncDates(); renderDays(); renderTimes(); renderSummary(); $(`[data-date="${day}"]`).focus({ preventScroll: true }); announce('Giorno aggiornato. Scegli un orario.'); });
       grid.append(button);
     }
@@ -99,9 +103,9 @@
     emit();
   }
   function syncDates() { dateInputs.forEach(input => { input.value = state.date; }); }
-  function setField(value) { state.field = value; state.splitPeople = fields[value].players; state.time = null; renderTimes(); renderSummary(); }
+  function setField(value, shares = fields[value].players) { state.field = value; state.splitPeople = integer(shares, 1, 40, fields[value].players); state.time = null; renderTimes(); renderSummary(); }
   $$('[data-pick]').forEach(button => button.addEventListener('click', () => { setField(button.dataset.pick); announce(`Calcio a ${state.field} selezionato. Scegli giorno e orario.`); }));
-  $$('[data-field]').forEach(button => button.addEventListener('click', () => { setField(button.dataset.field); $('#prenota').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); $(`[data-pick="${state.field}"]`).focus({ preventScroll: true }); }));
+  $$('[data-field]').forEach(button => button.addEventListener('click', () => { setField(button.dataset.field, button.dataset.shares); $('#prenota').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); $(`[data-pick="${state.field}"]`).focus({ preventScroll: true }); }));
   $('#booking-date').addEventListener('change', event => {
     if (!event.target.value || !event.target.checkValidity()) { event.target.reportValidity(); return; }
     state.date = event.target.value; state.time = null; state.offset = Math.floor((parseDate(state.date) - parseDate(today)) / 86400000 / 7) * 7;
