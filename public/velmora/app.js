@@ -1,3 +1,4 @@
+import {createGuidedVisit} from './guided-visit.js';
 import {finishGlazing,buildSunDeck} from './exterior.js';
 import {createEscort} from './escort.js';
 import {advanceTour,finishTourGesture,completedTourLoop} from './tour-navigation.js';
@@ -17,7 +18,7 @@ import {sculptSuperstructure} from './sculpture.js';
 import {createAtmosphere,createMaterialTextures,roundedSolid,paddedGeometry,createOcean,addMarineDetails} from './realism.js';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const mobile=()=>innerWidth<650;
+const mobile=()=>innerWidth<=650;
 const clamp=THREE.MathUtils.clamp, mix=THREE.MathUtils.lerp;
 const palette={engine:[['Pearl Engineering','#dfe3df','Smalto tecnico chiaro e componenti in acciaio.'],['Graphite Machinery','#39464c','Finitura grafite per il gruppo propulsore.'],['Ocean Engineering','#315e71','Coperture blu e dettagli metallici.']],hull:[['Pearl White','#e5e2d7','Una luce senza tempo. La firma del Mediterraneo.'],['Midnight Blue','#183646','Profondo e deciso. Un carattere che si riconosce.'],['Champagne','#b6a083','Riflessi caldi, eleganza naturale.'],['Silver Mist','#929c9c','Una superficie scultorea, un nuovo orizzonte.']],fabric:[['Dune','#d9c9ad','Il calore della sabbia. Morbide geometrie da abitare.'],['Ivory','#f2ecdd','Una trama luminosa, una sensazione di leggerezza.'],['Cognac','#98684b','Profondità e carattere, in ogni ambiente.'],['Ocean','#496575','Le sfumature del mare, anche a bordo.']],wood:[['Natural Teak','#a28257','Venature naturali e un ritmo di dettagli sartoriali.'],['Smoked Oak','#5b4735','Il fascino di un legno scuro, dai toni intensi.'],['Silver Teak','#a5a093','Tonalità morbide e un’eleganza contemporanea.']]};
 let selected={hull:0,fabric:0,wood:0,engine:0},enginePackage=0;try{const saved=JSON.parse(localStorage.getItem('velmora-atria'));if(saved)for(const k of Object.keys(selected))if(Number.isInteger(saved[k])&&palette[k][saved[k]])selected[k]=saved[k];enginePackage=localStorage.getItem('velmora-drive')==='1'?1:0}catch{}
@@ -27,10 +28,10 @@ let toastTimer;function toast(text){$('#toast').textContent=text;$('#toast').cla
 function setAtelier(value,focus=false){open=value;document.body.classList.toggle('atelier-open',open);$('#atelier').inert=!open;$('#atelier-toggle').setAttribute('aria-expanded',String(open));if(open){clearTimeout(loopReturnTimer);clearTimeout(wheelEnd);}if(focus)(open?$('#atelier-close'):$('#atelier-toggle')).focus()}
 $('#atelier-toggle').onclick=()=>setAtelier(!open);$('#atelier-close').onclick=()=>setAtelier(false,true);
 function renderMaterials(){$('#engine-options').hidden=material!=='engine';$$('[data-drive]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.drive)===enginePackage)));const current=palette[material][selected[material]];$('#material-name').textContent=current[0];$('#material-description').textContent=current[2];$('#material-number').textContent={hull:'01 — FINITURA ESTERNA',fabric:'02 — TESSUTI E RIVESTIMENTI',wood:'03 — LEGNI E PONTE',engine:'04 — SALA MACCHINE'}[material];$$('[data-material]').forEach(b=>b.setAttribute('aria-selected',b.dataset.material===material));$('#swatches').replaceChildren();palette[material].forEach((o,i)=>{let b=document.createElement('button');b.className='swatch'+(selected[material]===i?' selected':'');b.style.background=o[1];b.setAttribute('aria-label',o[0]);b.setAttribute('aria-pressed',String(selected[material]===i));b.title=o[0];b.onclick=()=>{selected[material]=i;renderMaterials();applyMaterials()};$('#swatches').append(b)});Object.keys(selected).forEach(k=>$('#sum-'+k).textContent=palette[k][selected[k]][0]);try{localStorage.setItem('velmora-atria',JSON.stringify(selected))}catch{}}
-$$('[data-material]').forEach(b=>b.onclick=()=>{material=b.dataset.material;renderMaterials();if(material==='hull'&&chapter>=2)goTo(0);if(material==='fabric'&&chapter<2)goTo(2);if(material==='wood'&&chapter<2)goTo(7);if(material==='engine'&&chapter!==6)goTo(6)});$$('[data-drive]').forEach(b=>b.onclick=()=>{enginePackage=Number(b.dataset.drive);localStorage.setItem('velmora-drive',String(enginePackage));renderMaterials();applyMaterials()});renderMaterials();
+$$('[data-material]').forEach(b=>b.onclick=()=>{material=b.dataset.material;renderMaterials();if(material==='hull'&&chapter>=2)goTo(0);if(material==='fabric'&&chapter<2)goTo(2);if(material==='wood'&&chapter<2)goTo(7);if(material==='engine'&&chapter!==6)goTo(6)});$$('[data-drive]').forEach(b=>b.onclick=()=>{enginePackage=Number(b.dataset.drive);try{localStorage.setItem('velmora-drive',String(enginePackage))}catch{}renderMaterials();applyMaterials()});renderMaterials();
 $('#save').onclick=()=>{const contents=['VELMORA — ATRIA 54','PRIVATE WORLDS AT SEA','',...Object.keys(selected).map(k=>({hull:'Scafo',fabric:'Tessuti',wood:'Legni',engine:'Macchine'}[k]+': '+palette[k][selected[k]][0])),'','Propulsione concept: '+(enginePackage?'V16 Performance':'V12 Grand Tour'),'Concept digitale a tre ponti. Lunghezza illustrativa: 54 m.','Modello e finiture dimostrativi, senza offerta commerciale.'].join('\n');const url=URL.createObjectURL(new Blob([contents],{type:'text/plain;charset=utf-8'}));let a=document.createElement('a');a.href=url;a.download='Velmora-Atria-54.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Il tuo Atria è stato salvato. Il viaggio continua.')};
 const chapters=[
-{label:'L’ORIZZONTE',title:'Il mare.<br>A un altro <em>livello.</em>',description:'Un solo yacht. Tre ponti. Il tuo mondo.<br>La tua prossima vita comincia a bordo.',cta:'SALI A BORDO'},
+{label:'L’ORIZZONTE',title:'Il mare.<br>A un altro <em>livello.</em>',description:'Un solo yacht. Tre ponti da esplorare.<br>Scegli le finiture e disegna il tuo Atria.',cta:'SALI A BORDO'},
 {label:'LA TERRAZZA DI POPPA',title:'Benvenuto<br>nel tuo <em>mondo.</em>',description:'Una terrazza sull’acqua.<br>Il mare si avvicina. Tutto il resto si allontana.',cta:'ENTRA NEL SALONE'},
 {label:'IL SALONE',title:'Fuori il mare.<br>Dentro, <em>tu.</em>',description:'Il salone panoramico.<br>Da qui, la discesa alle cabine inferiori.',cta:'SCENDI ALLA VIP'},
 {label:'PONTE INFERIORE · VIP',title:'Ospiti.<br>Con tutti i <em>privilegi.</em>',description:'Letto matrimoniale, testiera in lino<br>e accesso diretto al bagno.',cta:'VISITA IL BAGNO'},
@@ -39,7 +40,7 @@ const chapters=[
 {label:'LOUNGE PRIVATA',title:'La sera.<br>A <em>bordo.</em>',description:'Due divani affacciati, tavolini in marmo<br>e un bar illuminato a poppa.',cta:'SCOPRI LA PLANCIA'},
 {label:'PLANCIA DI COMANDO',title:'Al <em>timone.</em>',description:'Radar, rotta e motori. Tutti gli strumenti davanti a te.',cta:'PERSONALIZZA LA PLANCIA'},
 {label:'SKY LOUNGE',title:'Sopra tutto.<br>Solo <em>il cielo.</em>',description:'Il terzo ponte. L’ultimo raggio di sole.<br>Il tuo Atria, esattamente come lo immagini.',cta:'FIRMA IL TUO ATRIA'}];
-let storyTimer,storyChapter=0;function updateChapter(next){if(next===chapter)return;chapter=next;document.body.dataset.chapter=String(chapter);const c=chapters[chapter];$('#story').classList.add('changing');clearTimeout(storyTimer);storyTimer=setTimeout(()=>{storyChapter=next;$('#chapter-no').textContent=String(chapter+1).padStart(2,'0');$('#chapter-label').textContent=c.label;$('#chapter-title').innerHTML=c.title;$('#chapter-description').innerHTML=c.description;$('#enter').innerHTML=c.cta+' <span>↗</span>';$('#story').classList.remove('changing')},reduced?0:220);document.body.classList.toggle('interior',chapter>=2);$('#journey-count').innerHTML=`0${chapter+1} <i>/ 09</i>`;$$('[data-stop]').forEach((b,i)=>{b.toggleAttribute('aria-current',i===chapter);if(i===chapter){b.setAttribute('aria-current','step');if(mobile()){const nav=b.parentElement;nav.scrollTo({left:b.offsetLeft-(nav.clientWidth-b.offsetWidth)/2,behavior:reduced?'instant':'smooth'});}}b.classList.toggle('visited',i<chapter)});$('#previous').disabled=chapter===0;$('#next').disabled=false;}
+let storyTimer,storyChapter=0;function updateChapter(next){if(next===chapter)return;chapter=next;document.body.dataset.chapter=String(chapter);const c=chapters[chapter];$('#story').classList.add('changing');clearTimeout(storyTimer);storyTimer=setTimeout(()=>{storyChapter=next;$('#chapter-no').textContent=String(chapter+1).padStart(2,'0');$('#chapter-label').textContent=c.label;$('#chapter-title').innerHTML=c.title;$('#chapter-description').innerHTML=c.description;$('#enter').innerHTML=c.cta+' <span>↗</span>';$('#story').classList.remove('changing')},reduced?0:220);document.body.classList.toggle('interior',chapter>=2);$('#journey-count').innerHTML=`0${chapter+1} <i>/ 09</i>`;$$('[data-stop]').forEach((b,i)=>{b.toggleAttribute('aria-current',i===chapter);if(i===chapter){b.setAttribute('aria-current','step');if(innerWidth<=960){const nav=b.parentElement;nav.scrollTo({left:b.offsetLeft-(nav.clientWidth-b.offsetWidth)/2,behavior:reduced?'instant':'smooth'});}}b.classList.toggle('visited',i<chapter)});$('#previous').disabled=chapter===0;$('#next').disabled=false;}
 let activeUntil=performance.now()+6000,loopReturnTimer;function returnToStart(){setAtelier(false);goTo(reduced?0:9);}function finishGesture(forward){const result=finishTourGesture(targetProgress,forward);targetProgress=result.target;clearTimeout(loopReturnTimer);if(result.returnToStart){activeUntil=performance.now()+7000;loopReturnTimer=setTimeout(()=>{if(!open&&!look)returnToStart()},1400);}}
 function setTechnicalView(enabled){
   technicalView=enabled;
@@ -76,6 +77,37 @@ $('#engine-view').onclick=()=>{
   }
 };
 let wheelEnd;
+const visitButton = $('#guide');
+const preferences = matchMedia('(prefers-reduced-motion: reduce)');
+const visit = createGuidedVisit(state => {
+  const [label, action] = {
+    playing: ['Pausa', 'Metti in pausa la visita'],
+    paused: ['Riprendi', 'Riprendi la visita guidata'],
+    finished: ['Rivedi', 'Rivedi la visita guidata']
+  }[state];
+  document.body.dataset.visit = state;
+  visitButton.querySelector('span').textContent = label;
+  visitButton.setAttribute('aria-label',action);
+});
+visitButton.onclick = () => {
+  if (visit.playing) {visit.pause(); return;}
+  if (!ready || pointer) return;
+  setAtelier(false);
+  goTo(progress);
+  visit.play(progress);
+};
+function takeControl(event) {
+  if (!visit.playing) return;
+  if ((event.type==='pointerdown' || event.type==='click') && visitButton.contains(event.target)) return;
+  if (event.type==='keydown' && !['Escape','Home','End','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','PageDown','PageUp','Tab'].includes(event.key)) return;
+  visit.pause();
+}
+for (const event of ['pointerdown','wheel','click','keydown']) {
+  document.addEventListener(event,takeControl,{capture:true, passive:true});
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)visit.pause()});
+preferences.addEventListener('change',()=>visit.pause());
+
 addEventListener('wheel', e => {
   if (e.ctrlKey || e.target.closest('#atelier')) return;
   e.preventDefault();
@@ -254,7 +286,7 @@ ocean.onBeforeRender=function(renderer,scene,camera){
   reflectionRender.call(this,renderer,scene,camera);
 };
 ocean.material.fragmentShader=ocean.material.fragmentShader.replace('vec4 noise = getNoise(', 'if(worldPosition.x > -14.5 && worldPosition.x < 18.4 && abs(worldPosition.z) < 2.72) discard; vec4 noise = getNoise(');ocean.material.needsUpdate=true;
-applyMaterials=()=>{paint.color.set(palette.hull[selected.hull][1]);upholstery.color.set(palette.fabric[selected.fabric][1]);teak.color.set(palette.wood[selected.wood][1]);wood.color.set(palette.wood[selected.wood][1]).multiplyScalar(1.48);details.fabricMaterials.concat(furnished.fabricMaterials,guestDeck.clothMaterials).forEach(m=>m.color.copy(upholstery.color));furnished.woodMaterials.forEach(m=>m.color.copy(wood.color));machinery.apply(palette.engine[selected.engine][1],enginePackage);renderer.shadowMap.needsUpdate=true};applyMaterials();$('#light').onclick=()=>{lightingMode=(lightingMode+1)%3;day=lightingMode===0;$('#light span').textContent=['DAYLIGHT','GOLDEN HOUR','BLUE HOUR'][lightingMode];$('#light').setAttribute('aria-label',['Passa al tramonto','Accendi la scena serale','Passa alla luce diurna'][lightingMode])};
+applyMaterials=()=>{paint.color.set(palette.hull[selected.hull][1]);upholstery.color.set(palette.fabric[selected.fabric][1]);teak.color.set(palette.wood[selected.wood][1]);wood.color.set(palette.wood[selected.wood][1]).multiplyScalar(1.48);details.fabricMaterials.concat(furnished.fabricMaterials,guestDeck.clothMaterials).forEach(m=>m.color.copy(upholstery.color));furnished.woodMaterials.forEach(m=>m.color.copy(wood.color));machinery.apply(palette.engine[selected.engine][1],enginePackage);renderer.shadowMap.needsUpdate=true};applyMaterials();$('#light').onclick=()=>{lightingMode=(lightingMode+1)%3;day=lightingMode===0;$('#light span').textContent=['GIORNO','ORA D’ORO','ORA BLU'][lightingMode];$('#light').setAttribute('aria-label',['Passa al tramonto','Accendi la scena serale','Passa alla luce diurna'][lightingMode])};
 const batches=batchStaticMeshes(boat),lightPool=createLightPool(boat,scene,mobile()?6:10);$('#world').dataset.staticMeshesBefore=batches.before;$('#world').dataset.staticMeshesAfter=batches.after;$('#world').dataset.sourceLights=lightPool.sourceCount;$('#world').dataset.activeLights=lightPool.activeCount;renderer.info.autoReset=false;
 machinery.compartment.traverse(object=>object.layers.set(1));
 scene.traverse(object=>{if(object.isLight) object.layers.enable(1);});
@@ -303,15 +335,18 @@ const keys=[
 {t:8.65,p:[-6,25,35],at:[-5,4,0]},
 {t:9,p:[-29,22,36],at:[-8,4.2,-4]}];
 function sampleRoute(t){let index=keys.findIndex(k=>k.t>=t);if(index<=0)return{p:new THREE.Vector3(...keys[0].p),at:new THREE.Vector3(...keys[0].at)};const a=keys[index-1],b=keys[index],u=clamp((t-a.t)/(b.t-a.t),0,1),ease=u*u*(3-2*u);return{p:new THREE.Vector3(...a.p).lerp(new THREE.Vector3(...b.p),ease),at:new THREE.Vector3(...a.at).lerp(new THREE.Vector3(...b.at),ease)}}
-let last=performance.now(),elapsed=0,frame=0,nightValue=0,dayValue=0,guidedAtelierShown=false;const q=new THREE.Quaternion(),camDirection=new THREE.Vector3(),up=new THREE.Vector3(0,1,0),right=new THREE.Vector3();
+let last=performance.now(),elapsed=0,frame=0,nightValue=0,dayValue=0;const q=new THREE.Quaternion(),camDirection=new THREE.Vector3(),up=new THREE.Vector3(0,1,0),right=new THREE.Vector3();
 function resize(){adaptive.resize();camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}addEventListener('resize',resize);
-$('#world').addEventListener('webglcontextlost',e=>{e.preventDefault();$('#webgl-error').hidden=false});
+$('#world').addEventListener('webglcontextlost',e=>{e.preventDefault();visit.pause();visitButton.disabled=true;$('#webgl-error').hidden=false});
 // Cache the sun projection in hull space, so pitch and roll carry the shadow
 // with the deck between shadow-map refreshes.
 const hullShadow=new THREE.Matrix4();
 const inverseHull=new THREE.Matrix4();
 let shadowDay=-1;
-function animate(now){requestAnimationFrame(animate);if(document.hidden&&frame>3&&now>activeUntil){last=now;return}const frameInterval=now-last;if(frameInterval<=0)return;const dt=Math.min((now-last)/1000,.05);last=now;elapsed+=dt;frame++;progress=reduced?targetProgress:mix(progress,targetProgress,1-Math.exp(-dt*2.5));if(Math.abs(progress-targetProgress)<.0001)progress=targetProgress;if(completedTourLoop(progress,targetProgress)){progress=targetProgress=0;clearTimeout(loopReturnTimer);}const nearest=clamp(Math.round(progress),0,8);updateChapter(nearest);document.body.classList.toggle('loop-return',progress>8.02);document.body.classList.toggle('travelling',Math.abs(progress-Math.round(progress))>.13);$('#engine-view').hidden=nearest!==6;$('#technical-view').hidden=nearest!==6;document.body.classList.toggle('machinery-stop',nearest===6);if($('#zoom-in').disabled!==(nearest!==0)){$('#zoom-in').disabled=nearest!==0;$('#zoom-out').disabled=nearest!==0;}$('#journey-progress').style.width=`${clamp(progress/8,0,1)*100}%`;const route=sampleRoute(progress);if(mobile()&&progress<1.3){const phase=1-clamp(progress,0,1);route.at.x=mix(route.at.x,-2.3,phase);route.at.z=mix(route.at.z,0,phase);route.p.sub(route.at).multiplyScalar(1.18+phase*.97).add(route.at);route.at.y+=10*phase}if(mobile()&&progress>8.55){const home=THREE.MathUtils.smoothstep(progress,8.55,9);route.at.x=mix(route.at.x,-2.3,home);route.at.z=mix(route.at.z,0,home);route.p.sub(route.at).multiplyScalar(1+1.15*home).add(route.at);route.at.y+=10*home;}if(mobile()&&progress>6.65&&progress<7.3){const bridgeWeight=Math.max(0,1-Math.abs(progress-7)/.35);route.p.x+=bridgeWeight*.7}
+function animate(now){requestAnimationFrame(animate);if(document.hidden&&frame>3&&now>activeUntil){last=now;return}const frameInterval=now-last;if(frameInterval<=0)return;const dt=Math.min((now-last)/1000,.05);last=now;elapsed+=dt;frame++;
+const visitedPosition=visit.tick(frameInterval,preferences.matches);
+if(visitedPosition!==null)targetProgress=progress=visitedPosition;
+else progress=reduced?targetProgress:mix(progress,targetProgress,1-Math.exp(-dt*2.5));if(Math.abs(progress-targetProgress)<.0001)progress=targetProgress;if(completedTourLoop(progress,targetProgress)){progress=targetProgress=0;clearTimeout(loopReturnTimer);}const nearest=clamp(Math.round(progress),0,8);updateChapter(nearest);document.body.classList.toggle('loop-return',progress>8.02);document.body.classList.toggle('travelling',Math.abs(progress-Math.round(progress))>.13);$('#engine-view').hidden=nearest!==6;$('#technical-view').hidden=nearest!==6;document.body.classList.toggle('machinery-stop',nearest===6);if($('#zoom-in').disabled!==(nearest!==0)){$('#zoom-in').disabled=nearest!==0;$('#zoom-out').disabled=nearest!==0;}$('#journey-progress').style.width=`${clamp(progress/8,0,1)*100}%`;const route=sampleRoute(progress);if(mobile()&&progress<1.3){const phase=1-clamp(progress,0,1);route.at.x=mix(route.at.x,-2.3,phase);route.at.z=mix(route.at.z,0,phase);route.p.sub(route.at).multiplyScalar(1.18+phase*.97).add(route.at);route.at.y+=10*phase}if(mobile()&&progress>8.55){const home=THREE.MathUtils.smoothstep(progress,8.55,9);route.at.x=mix(route.at.x,-2.3,home);route.at.z=mix(route.at.z,0,home);route.p.sub(route.at).multiplyScalar(1+1.15*home).add(route.at);route.at.y+=10*home;}if(mobile()&&progress>6.65&&progress<7.3){const bridgeWeight=Math.max(0,1-Math.abs(progress-7)/.35);route.p.x+=bridgeWeight*.7}
 shaftBlend=mix(shaftBlend,shaftView&&nearest===6?1:0,1-Math.exp(-dt*3));if(technicalView){route.p.copy(technicalCameraPosition);route.at.copy(technicalCameraTarget);}else if(shaftBlend>.001){route.p.lerp(new THREE.Vector3(18.5,-2.0,7.5),shaftBlend);route.at.lerp(new THREE.Vector3(13.9,-1.55,0),shaftBlend)}
 const swell=reduced?0:Math.max(1-THREE.MathUtils.smoothstep(progress,.55,1.7),THREE.MathUtils.smoothstep(progress,8.5,9));boat.position.x=Math.sin(elapsed*.58)*.28*swell;
 boat.position.y=.75+(Math.sin(elapsed*.93)*.103+Math.sin(elapsed*1.44)*.031)*swell;
@@ -343,6 +378,7 @@ if(refreshShadow){
 }
 if(ready)adaptive.sample(frameInterval,now);if(frame%60===0){const canvas=$('#world');canvas.dataset.drawCalls=renderer.info.render.calls;canvas.dataset.triangles=renderer.info.render.triangles;canvas.dataset.renderMs=(performance.now()-renderStart).toFixed(1);canvas.dataset.pixelRatio=adaptive.ratio.toFixed(2);}if(frame===3){
   ready=true;
+  visitButton.disabled=false;
   $('#loading').classList.add('loaded');
 }
 }

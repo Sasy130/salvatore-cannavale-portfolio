@@ -1,0 +1,77 @@
+@font-face{font-family:"Cormorant Garamond";src:url(assets/type/font-2.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(assets/type/font-0.woff) format("woff");font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:Manrope;src:url(assets/type/manrope-latin-wght-normal.woff2) format("woff2");font-weight:300 800;font-display:swap}
+:root{--gold:#e4c690;--ivory:#fff9ed}
+.vignette{background:linear-gradient(180deg,#061c289c,transparent 39%,transparent 53%,#051d27f7),linear-gradient(90deg,#071c2598,transparent 59%)}
+header .brand{font-family:"Cormorant Garamond",serif;letter-spacing:.16em;font-size:30px}
+header .brand span{font:500 7px Manrope,sans-serif;letter-spacing:.33em}
+.story-line{font-size:10px;font-weight:600;color:#f7dca9}
+h1{font-size:clamp(64px,6.1vw,99px);line-height:.98;text-shadow:0 2px 22px #04171f61}
+h1 em{color:#ffe0ac}
+#chapter-description,.interior #chapter-description{font-size:14px;color:#fbf8ef;text-shadow:0 1px 5px #07192399}
+.enter{background:var(--ivory);color:var(--ink);font-weight:700;font-size:10px;border:0;gap:26px;padding-inline:20px;transition:background .3s ease}
+.enter span{font-family:Arial,sans-serif;transition:transform .35s ease}
+.enter:hover span{transform:translate(3px,-3px)}
+#atelier-toggle span{font-family:Arial,sans-serif}
+.hint small,.model-caption small,.journey-label i{color:#dfdfd9}
+.journey-label{display:flex;align-items:center;gap:20px;flex-basis:auto}
+.journey-label>span{white-space:nowrap;line-height:1}
+.journey button{font-size:12px}
+.journey button[aria-current=step] b{box-shadow:0 0 0 4px #071c25,0 0 0 5px #e9c4839c}
+.journey button[aria-current=step]{color:var(--gold)}
+#guide{display:inline-flex;align-items:center;gap:10px;justify-content:flex-start;background:none;padding:0;min-height:44px;width:144px;border:none;color:var(--ivory);font-size:12px;white-space:nowrap;font-weight:600;letter-spacing:.02em}
+#guide svg{color:var(--gold);transition:transform .35s;flex:none}
+#guide:hover svg{transform:scale(1.09)}
+#guide .pause,body[data-visit=playing] #guide .play{display:none}
+body[data-visit=playing] #guide .pause{display:block}
+body[data-visit=playing] #guide svg{background:var(--gold);border-radius:50%;color:var(--ink)}
+body[data-visit=playing] .hint,body[data-visit=playing] #enter{opacity:0;pointer-events:none;visibility:hidden}
+body[data-visit=playing] .story{transform:translateY(-8px)}
+body[data-visit=playing] .vignette{background:linear-gradient(180deg,#031823bd,transparent 43%,transparent 57%,#051d27f7),linear-gradient(90deg,#081b25ac,transparent 56%)}
+@media(min-width:961px) and (max-width:1210px){
+  footer{gap:10px}
+  .journey-label{gap:12px}
+  .journey button{font-size:10px}
+  #guide{width:128px}
+}
+@media(max-width:960px){
+  footer{display:grid;grid-template-columns:1fr auto;grid-template-rows:44px 58px;gap:2px 8px;align-content:center}
+  .journey-label{gap:20px;align-items:center}
+  .journey{grid-row:2;grid-column:1/-1;min-height:56px;max-width:none;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x}
+  .journey button{flex:1 0 68px;height:56px;min-height:56px;font-size:11px}
+  .journey-track{width:max(544px,88.89%);left:max(34px,5.55%)}
+  .journey-arrows{grid-row:1;grid-column:2}
+  .journey-arrows button{width:40px;height:40px}
+  #guide{font-size:11px;width:auto;gap:8px}
+  #guide svg{width:32px;height:32px}
+}
+@media(max-width:650px){
+  .corner-top{display:none}
+  header .brand{font-size:21px}
+  header .brand span{font-size:6px;letter-spacing:.22em}
+  .vignette,body[data-visit=playing] .vignette,.interior .vignette{background:linear-gradient(180deg,#071f2aac,#0925338c 19%,#09253342 41%,transparent 49%,transparent 62%,#071f2aad 79%,#061f2afe)}
+  .story,.interior .story,.machinery-stop .story{top:clamp(96px,12.5svh,128px);left:var(--edge);width:calc(100% - var(--edge)*2)}
+  .story-line{font-size:9px}
+  h1{font-size:clamp(39px,12.4vw,58px);margin:16px 0;letter-spacing:-.04em}
+  #chapter-description,.interior #chapter-description{font-size:12px;line-height:1.55}
+  .enter{font-size:9px;min-height:44px;gap:18px;padding:12px 16px;margin-top:18px}
+  .model-caption small,.model-caption>span{display:none}
+  .hint>div{font-size:8px}
+  .journey button{flex:0 0 68px}
+  #guide{font-size:12px}
+}
+@media(max-width:380px){
+  .journey-label{gap:10px}
+  .journey-arrows{gap:4px}
+  .journey-arrows button{width:36px;height:36px}
+  #guide{font-size:10.5px}
+  #guide svg{width:28px;height:28px}
+  header .brand{font-size:17px}
+}
+@media(max-width:650px) and (max-height:730px){
+ .story,.interior .story,.machinery-stop .story{top:90px}
+ h1,.interior h1,.machinery-stop h1{font-size:min(10vw,6.1svh);margin:10px 0}
+ .enter,.interior .enter{margin-top:8px;min-height:40px}
+ #chapter-description,.interior #chapter-description{font-size:11px}
+ .model-caption{display:none}
+}
