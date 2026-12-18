@@ -1,11 +1,18 @@
-# VERA — copia statica sul portfolio
+# VÉRA — Dimore italiane
 
-Sorgente Sites: `vera-luxury-residenze`, commit `e8c8429a00f7ea53c72cc97cd610b7a5b18a89df`. Esportazione del 16 novembre 2026.
+La versione servita da [salvatorecannavale.it/demos/vera](https://www.salvatorecannavale.it/demos/vera) deriva dal progetto Sites `vera-luxury-residenze` al commit `e8c8429a00f7ea53c72cc97cd610b7a5b18a89df`. Questa edizione del portfolio viene mantenuta separatamente. La pubblicazione qui lascia invariati accesso e contenuti del Site di partenza.
 
-`source.tar.gz` contiene il sorgente adattato a `/demos/vera` (basePath e percorsi degli asset), senza dipendenze, credenziali o dati runtime. Gli asset originali e i crediti sono conservati nella demo pubblica.
+## Ricostruzione dalla radice del portfolio
 
-Per ricostruire: estrarre l’archivio in una directory vuota, creare `public/` copiandovi gli asset da `../../public/demos/vera/` (escludendo `_next` e i file HTML/TXT generati), eseguire `npm ci --cache /tmp/npm-cache` e `npm run build`. Copiare il contenuto di `out/` in `public/demos/vera/` del portfolio.
+```sh
+WORK=$(mktemp -d)
+tar xzf demo-sources/vera/source.tar.gz -C "$WORK"
+mkdir -p "$WORK/public"
+cp -R public/demos/vera/images public/demos/vera/fonts "$WORK/public/"
+(cd "$WORK" && npm ci && npm run typecheck && npm run build && npm test)
+cp -R "$WORK/out/." public/demos/vera/
+```
 
-Le demo non inviano richieste né pagamenti. Il Site originale mantiene il suo accesso.
+Per lavorare in locale, eseguire `npm run dev` nella directory estratta e aprire `http://localhost:3000/demos/vera/?intro=1`. I collegamenti interni all'export usano il prefisso una sola volta e rispettano le riscritture del portfolio. Controllare anche il percorso dalla copertina alla scheda di Villa Orizzonte, i preferiti, la mappa, il ritorno alla collezione e la ricerca su mobile.
 
-Ottimizzazioni della copia del 16 novembre 2026: KÍNETIC riduce la decodifica a 960/480 px, sospende il rendering quando non visibile e limita gli aggiornamenti diagnostici; VÉRA usa lo scroll nativo senza Lenis; VELAR elimina blur e filtri sulle chiavi per dispositivi touch. I sorgenti adattati sono inclusi nell’archivio.
+Le otto schede sono dimostrative. La vista iniziale di Villa Orizzonte è generata con IA. Fonti e crediti in `public/demos/vera/images/credits.json`. Le mappe usano OpenStreetMap. I moduli simulano l’invio senza trasmettere dati.
