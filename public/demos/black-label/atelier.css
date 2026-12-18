@@ -1,0 +1,808 @@
+/* BLACK LABEL / Edizione di bottega */
+@font-face {
+  font-family: "Instrument";
+  src: url("fonts/instrument-serif-italic.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400;
+  font-style: italic;
+}
+:root {
+  --bl-metal: #e0bb83;
+  --bl-white: #fff5e4;
+  --bl-paper: #14120f;
+  --bl-rule: rgba(255, 235, 209, 0.27);
+}
+body {
+  background: #0f0f0d;
+}
+:focus-visible {
+  outline: 2px solid #ffe4ba;
+  outline-offset: 4px;
+}
+.header {
+  height: clamp(74px, 10svh, 96px);
+  border-bottom-color: var(--bl-rule);
+}
+.header:not(.is-scrolled) {
+  background: linear-gradient(to bottom, #0d0a0794, transparent);
+}
+.header .brand,
+.footer-brand,
+.menu-top .brand {
+  color: var(--bl-white);
+  font-family: var(--font-display), Impact, sans-serif;
+  font-size: 31px;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+.header .brand span,
+.footer-brand span,
+.menu-top .brand span {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 7.5px;
+  letter-spacing: 0.28em;
+  color: var(--bl-metal);
+  margin-top: 7px;
+}
+.header .desktop-nav {
+  margin: 0 auto;
+}
+.header .desktop-nav a {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--bl-white);
+}
+.header .desktop-nav a:hover,
+.header .desktop-nav a[aria-current="page"] {
+  color: var(--bl-metal);
+}
+.header-book,
+.button {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  min-height: 48px;
+}
+.header-book {
+  font-weight: 700;
+  border-color: #ffdfb290;
+  background: #1a110c44;
+}
+.button-gold {
+  background: var(--bl-metal);
+}
+.button-gold:hover,
+.header-book:hover {
+  background: var(--bl-white);
+}
+.intro {
+  background: #12100e;
+  animation: bl-open 0.65s 1.12s both cubic-bezier(0.68, 0.02, 0.22, 1);
+}
+.intro:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(8, 7, 5, 0.9), rgba(8, 7, 5, 0.58)),
+    url(images/precision-cut.webp) 60% 48% / cover;
+  opacity: 0.38;
+  animation: bl-portrait 1.8s both;
+}
+.intro .intro-line {
+  background: var(--bl-metal);
+  top: 50%;
+  height: 1px;
+}
+.intro .intro-mark {
+  background: #12100e;
+  padding: 24px clamp(24px, 4vw, 85px);
+  border-inline: 1px solid var(--bl-rule);
+  transform: skewX(-11deg);
+}
+.intro-mark > span {
+  display: block;
+  font-family: var(--font-display);
+  color: var(--bl-white);
+  font-size: clamp(42px, 8vw, 130px);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  transform: skewX(11deg);
+}
+.intro-mark p {
+  color: var(--bl-metal);
+  transform: skewX(11deg);
+}
+.intro button {
+  color: var(--bl-white);
+  z-index: 2;
+}
+@keyframes bl-open {
+  from {
+    clip-path: polygon(0 0, 130% 0, 100% 100%, 0 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 0 0, -30% 100%, 0 100%);
+  }
+}
+@keyframes bl-portrait {
+  from {
+    transform: scale(1.15);
+    opacity: 0.2;
+  }
+  to {
+    transform: scale(1);
+    opacity: 0.43;
+  }
+}
+.hero {
+  height: 100svh;
+  min-height: 675px;
+  max-height: 1350px;
+  background: #100e0d;
+  color: var(--bl-white);
+}
+.hero-side,
+.hero-index,
+.hero-caption,
+.hero .tiny-cross,
+.bl-studio .hero-image,
+.bl-studio .title-line,
+.bl-studio .hero-actions > a:not(.bl-book, .bl-more),
+.bl-studio .hero-description p:not(.bl-copy) {
+  display: none;
+}
+.hero .hero-photo {
+  inset: 0 0 0 38%;
+}
+.hero-image {
+  filter: none;
+}
+.bl-lenses,
+.bl-lens {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.bl-lenses {
+  overflow: hidden;
+  isolation: isolate;
+}
+.bl-lens {
+  object-fit: cover;
+  object-position: 50% 45%;
+  opacity: 0;
+  filter: saturate(0.75) contrast(1.06);
+}
+.bl-lens:nth-child(2) {
+  object-position: 44% 17%;
+}
+.bl-lens:nth-child(3) {
+  object-position: 46% 52%;
+}
+.bl-lens.bl-old {
+  opacity: 1;
+  z-index: 1;
+}
+.bl-lens.bl-on {
+  opacity: 1;
+  z-index: 2;
+}
+.bl-lens.bl-on:first-child {
+  animation: bl-enter 1.65s both cubic-bezier(0.18, 0.65, 0.14, 1);
+}
+@keyframes bl-enter {
+  from {
+    scale: 1.085;
+  }
+  to {
+    scale: 1;
+  }
+}
+.hero .hero-shade {
+  background:
+    linear-gradient(
+      90deg,
+      #100e0d 0% 38%,
+      #100e0de0 40%,
+      #100e0d52 51%,
+      transparent 67%
+    ),
+    linear-gradient(
+      0deg,
+      #100e0dfd,
+      #100e0d61 17%,
+      transparent 38% 70%,
+      #100e0d73
+    );
+}
+.hero .hero-content {
+  padding-block: 112px 135px;
+  pointer-events: none;
+}
+.hero .hero-content a {
+  pointer-events: auto;
+}
+.hero .hero-eyebrow {
+  color: var(--bl-metal);
+  letter-spacing: 0.2em;
+  font-size: 11px;
+  text-transform: uppercase;
+  margin-bottom: clamp(18px, 3.8vh, 40px);
+}
+.hero-eyebrow .gold-line {
+  background: var(--bl-metal);
+}
+.bl-studio h1 {
+  display: grid;
+  align-content: start;
+  margin-left: -0.03em;
+  font-size: min(14.25vw, 24svh, 290px);
+  line-height: 0.81;
+  letter-spacing: -0.035em;
+  color: var(--bl-white);
+}
+.bl-lead {
+  text-transform: uppercase;
+}
+.bl-accent {
+  font:
+    italic 400 0.61em/.97 "Instrument",
+    Georgia,
+    serif;
+  text-transform: none;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  margin-left: 0.34em;
+  color: var(--bl-metal);
+}
+.bl-studio .hero-description {
+  margin-top: clamp(18px, 3.6svh, 45px);
+  color: #ede2d3;
+}
+.bl-studio .hero-description .bl-copy {
+  font-size: clamp(14px, 1.14vw, 20px);
+  line-height: 1.5;
+}
+.hero .hero-actions {
+  flex-wrap: nowrap;
+  gap: clamp(20px, 2.4vw, 55px);
+  margin-top: clamp(26px, 4.7svh, 60px);
+}
+.hero .hero-actions .bl-book {
+  padding: 0 25px;
+  min-height: 58px;
+  min-width: 190px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+}
+.hero .hero-actions .bl-more {
+  font-size: 13px;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  gap: 13px;
+}
+.bl-more svg {
+  width: 17px;
+}
+.bl-duration {
+  display: block;
+  margin-top: 9px;
+  white-space: pre;
+  font-size: 13px;
+  color: var(--bl-metal);
+  letter-spacing: 0.04em;
+}
+.hero .hero-bottom {
+  gap: 30px;
+  bottom: clamp(27px, 4.7svh, 70px);
+}
+.hero .scroll-cue {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--bl-white);
+}
+.bl-rail {
+  width: min(58%, 960px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2.3vw, 60px);
+}
+.bl-tab {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  position: relative;
+  text-align: left;
+  color: #ede2d3;
+  background: none;
+  border: 0;
+  border-top: 1px solid #fff3da70;
+  min-height: 52px;
+  padding-top: 12px;
+  font-size: clamp(14px, 1.28vw, 23px);
+  transition: color 0.25s;
+}
+.bl-number {
+  font:
+    italic 400 1.3em/1 "Instrument",
+    Georgia,
+    serif;
+  color: #f5e8d2;
+}
+.bl-tab::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px 0 auto;
+  height: 2px;
+  background: var(--bl-metal);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.55s cubic-bezier(0.1, 0.65, 0.2, 1);
+}
+.bl-tab[aria-pressed="true"]:before,
+.bl-tab:hover:before {
+  transform: scaleX(1);
+}
+.bl-tab[aria-pressed="true"],
+.bl-tab[aria-pressed="true"] .bl-number {
+  color: var(--bl-metal);
+}
+.hero .hero-image-credit {
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #b1aca4;
+  bottom: 12px;
+}
+body:has(.hero) .mobile-booking,
+body:has(.booking-page) .mobile-booking {
+  display: none;
+}
+.philosophy .gold-text,
+.craft-story .gold-text,
+.booking-page-heading .gold-text {
+  font:
+    italic 0.99em/.84 "Instrument",
+    Georgia,
+    serif;
+  text-transform: lowercase;
+  letter-spacing: -0.025em;
+  color: var(--bl-metal);
+}
+.philosophy-photo .editorial-image,
+.experience-image,
+.craft-story-photo,
+.ritual-photo img,
+.gallery-image img {
+  filter: saturate(0.65) brightness(0.93);
+}
+.service-row:hover,
+.ritual-card:hover {
+  background: #211b14;
+}
+.ritual-card,
+.service-row {
+  transition: background 0.3s ease;
+}
+.service-row .service-book,
+.ritual-card .service-book {
+  width: 50px;
+  height: 50px;
+}
+.booking-options .booking-option {
+  background: var(--bl-paper);
+  border-color: #554937;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.booking-options .booking-option.is-selected {
+  background: #2b2117;
+  border-color: var(--bl-metal);
+}
+.booking-option .eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+.booking-option > span:not(.eyebrow):not(.booking-barber-initials),
+.booking-page-heading p,
+.booking-stage-header p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #e3d5c1;
+}
+.booking-page-heading,
+.booking-page .booking-stage-header {
+  margin: 0;
+  padding: 24px 0;
+}
+.booking-page-heading > h1 {
+  margin-block: 12px;
+  font-size: clamp(48px, 6.6vw, 106px);
+}
+.booking-option:focus-within {
+  outline: 2px solid var(--bl-white);
+  outline-offset: 3px;
+}
+.booking-wizard .booking-navigation {
+  position: sticky;
+  bottom: 0;
+  background: #100e0def;
+  z-index: 4;
+  padding: 15px 0;
+  margin-top: 24px;
+  backdrop-filter: blur(8px);
+}
+@media (max-width: 1023px) {
+  .hero {
+    min-height: 655px;
+  }
+  .hero .hero-photo {
+    left: 32%;
+  }
+  .bl-studio h1 {
+    font-size: min(16vw, 23svh);
+  }
+  .hero .hero-shade {
+    background:
+      linear-gradient(
+        90deg,
+        #100e0d 0% 32%,
+        #100e0db0 43%,
+        #100e0d20 69%,
+        transparent 92%
+      ),
+      linear-gradient(
+        0deg,
+        #100e0dfd,
+        #100e0d6b 19%,
+        transparent 60%,
+        #100e0d73
+      );
+  }
+  .hero .hero-actions .bl-book {
+    min-width: 160px;
+    min-height: 52px;
+    padding: 0 19px;
+  }
+  .bl-rail {
+    width: 69%;
+  }
+}
+@media (max-width: 767px) {
+  .header,
+  .header.is-scrolled {
+    height: 69px;
+    gap: 12px;
+  }
+  .header .brand,
+  .menu-top .brand {
+    font-size: 26px;
+  }
+  .header .brand span,
+  .menu-top .brand span {
+    font-size: 6px;
+    margin-top: 5px;
+  }
+  .header .header-book {
+    min-height: 40px;
+    padding-inline: 12px;
+    font-size: 9px;
+  }
+  .header .menu-toggle {
+    width: 42px;
+  }
+  .header .header-actions {
+    gap: 8px;
+  }
+  .hero {
+    height: 100svh;
+    max-height: 1100px;
+    min-height: 635px;
+    align-items: end;
+  }
+  .hero .hero-photo {
+    inset: 0 0 auto;
+    height: 76%;
+  }
+  .bl-lens {
+    object-position: 52% 43%;
+  }
+  .bl-lens:nth-child(2) {
+    object-position: 43% 0%;
+  }
+  .hero .hero-shade {
+    background:
+      linear-gradient(
+        180deg,
+        #100e0db5,
+        transparent 22%,
+        #100e0d13 33%,
+        #100e0db3 54%,
+        #100e0d 75%
+      ),
+      linear-gradient(90deg, #100e0d63, transparent 72%);
+  }
+  .hero .hero-content {
+    padding-block: 0 clamp(114px, 15svh, 155px);
+  }
+  .hero .hero-eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    margin-bottom: 18px;
+    color: #fae3c3;
+    text-shadow: 0 1px 5px #120e0b;
+  }
+  .bl-studio h1 {
+    font-size: min(26vw, 13.2svh, 144px);
+  }
+  .bl-accent {
+    font-size: 0.68em;
+    margin-left: 0.4em;
+  }
+  .bl-studio .hero-description {
+    margin-top: 20px;
+  }
+  .bl-studio .hero-description .bl-copy {
+    font-size: 14px;
+  }
+  .bl-duration {
+    margin-top: 5px;
+    font-size: 13px;
+  }
+  .hero .hero-actions {
+    margin-top: 23px;
+    gap: 7vw;
+  }
+  .hero .hero-actions .bl-book {
+    min-width: 44vw;
+    min-height: 50px;
+    font-size: 11px;
+  }
+  .hero .hero-actions .bl-more {
+    font-size: 12px;
+    gap: 7px;
+  }
+  .hero .hero-bottom {
+    bottom: max(28px, env(safe-area-inset-bottom));
+  }
+  .bl-studio .scroll-cue {
+    display: none;
+  }
+  .bl-rail {
+    width: 100%;
+    gap: 16px;
+    grid-template-columns: 1fr 1fr 1.45fr;
+  }
+  .bl-tab {
+    font-size: 14px;
+    gap: 7px;
+    min-height: 46px;
+    padding-top: 5px;
+    white-space: nowrap;
+  }
+  .bl-number {
+    font-size: 1.22em;
+  }
+  .hero .hero-image-credit {
+    font-size: 7px;
+    bottom: 9px;
+  }
+  .booking-page .booking-page-heading > h1 {
+    font-size: 12.3vw;
+  }
+  .booking-page .booking-page-heading > p {
+    font-size: 12px;
+  }
+  .booking-page-heading,
+  .booking-page .booking-stage-header {
+    padding-block: 18px;
+  }
+  .booking-wizard .booking-steps {
+    padding-block: 14px;
+  }
+  .booking-wizard .booking-navigation {
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 370px) {
+  .header .header-book {
+    padding-inline: 7px;
+  }
+  .bl-tab {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .bl-rail {
+    gap: 10px;
+  }
+  .hero .hero-actions {
+    gap: 15px;
+  }
+  .hero .hero-actions .bl-book {
+    min-width: 132px;
+  }
+  .bl-studio .hero-description .bl-copy {
+    font-size: 13px;
+  }
+  .hero .hero-actions .bl-more {
+    font-size: 11px;
+  }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  .hero {
+    min-height: 485px;
+  }
+  .hero .hero-photo {
+    left: 30%;
+    height: 100%;
+  }
+  .hero .hero-shade {
+    background:
+      linear-gradient(90deg, #100e0d 0% 30%, transparent 75%),
+      linear-gradient(0deg, #100e0d, transparent 36%);
+  }
+  .hero .hero-content {
+    padding-block: 83px 98px;
+  }
+  .hero .hero-eyebrow {
+    margin-bottom: 13px;
+  }
+  .bl-studio h1 {
+    font-size: 90px;
+  }
+  .bl-studio .hero-description {
+    margin-top: 13px;
+  }
+  .hero .hero-actions {
+    margin-top: 14px;
+  }
+  .hero .hero-actions .bl-book {
+    min-width: 135px;
+    min-height: 44px;
+  }
+  .hero .hero-bottom {
+    bottom: 19px;
+  }
+  .hero .hero-image-credit {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero *,
+  .intro,
+  .intro * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.bl-long {
+  font-size: 0.54em;
+}
+.bl-studio .hero-actions {
+  margin-top: clamp(23px, 3.8svh, 48px);
+}
+.bl-studio .bl-duration {
+  font-size: 15px;
+  letter-spacing: 0.03em;
+}
+.bl-studio h1 {
+  height: 1.425em;
+}
+.booking-wizard.bl-demo .booking-steps {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.booking-wizard.bl-demo .booking-steps li:nth-child(n + 4),
+.booking-wizard.bl-demo:has(.bl-local) .booking-navigation .button-gold,
+.booking-date-stage.bl-local > :not(.bl-planner) {
+  display: none;
+}
+.bl-demo .booking-steps li {
+  font-size: 12px;
+}
+.bl-planner {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 25px;
+  align-items: end;
+  max-width: 950px;
+}
+.bl-plan-summary strong {
+  font:
+    700 clamp(38px, 4vw, 70px) / 1 var(--font-display),
+    sans-serif;
+  text-transform: uppercase;
+}
+.bl-plan-summary span,
+.bl-plan-summary p {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.bl-plan-summary span {
+  color: var(--bl-metal);
+  white-space: pre;
+}
+.bl-planner label {
+  color: var(--bl-white);
+  font-size: 14px;
+}
+.bl-planner :is(input, select) {
+  display: block;
+  min-height: 50px;
+  width: 100%;
+  min-width: 0;
+  background: #191714;
+  color-scheme: dark;
+  margin-top: 8px;
+  font-size: 16px;
+  border: 1px solid var(--bl-rule);
+  padding: 11px;
+}
+.bl-planner .bl-note {
+  border-top: 1px solid var(--bl-rule);
+  padding-top: 20px;
+  grid-column: 1/-1;
+  color: #e5d7c6;
+  line-height: 1.6;
+}
+.bl-planner .bl-status {
+  grid-column: 2/-1;
+  color: #f8cf99;
+}
+.bl-planner button {
+  min-height: 56px;
+}
+@media (max-width: 767px) {
+  .bl-studio h1 {
+    height: 1.48em;
+  }
+  .bl-studio .bl-long {
+    font-size: 0.61em;
+  }
+  .bl-studio .bl-duration {
+    font-size: 14px;
+  }
+  .bl-studio .hero-actions {
+    margin-top: 22px;
+  }
+  .bl-planner {
+    grid-template-columns: 1.45fr 1fr;
+    gap: 18px 10px;
+  }
+  .bl-planner .bl-plan-summary,
+  .bl-planner .bl-status,
+  .bl-planner button {
+    grid-column: 1/-1;
+  }
+  .bl-planner label {
+    min-width: 0;
+  }
+  .bl-planner :is(input, select) {
+    padding: 8px;
+  }
+  .bl-planner button {
+    gap: 6px;
+    padding-inline: 16px;
+    font-size: 10px;
+  }
+}
+@media (max-height: 650px) and (orientation: portrait) {
+  .hero {
+    min-height: 560px;
+  }
+  .hero .hero-content {
+    padding-bottom: 99px;
+  }
+  .bl-studio .hero-actions {
+    margin-top: 15px;
+  }
+  .bl-studio .hero-description {
+    margin-top: 12px;
+  }
+  .hero .hero-eyebrow {
+    margin-bottom: 13px;
+  }
+}
