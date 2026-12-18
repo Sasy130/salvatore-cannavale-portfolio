@@ -1,11 +1,9 @@
-# KINETIC — copia statica sul portfolio
+# KÍNETIC · Partitura
 
-Sorgente Sites: `kinetic-art-of-movement-demo`, commit `4613e3e01358f50ae8c715bffbefef93dbd9dff8`. Esportazione del 16 novembre 2026.
+L’accademia dimostrativa usa una sequenza originale già presente nel progetto, in due risoluzioni. La regia collega i 288 fotogrammi ai sei atti e consente di trascinare una traccia, avviare e fermare la coreografia oppure usare il consueto scorrimento. La traccia è un controllo visivo della posizione, senza suono. La riproduzione guidata è facoltativa, dura 32 secondi e si ferma appena si interviene sulla pagina. L’introduzione può essere rivista con `?intro=1`. Con movimento ridotto i capitoli sono leggibili in verticale.
 
-`source.tar.gz` contiene il sorgente adattato a `/demos/kinetic` (basePath e percorsi degli asset), senza dipendenze, credenziali o dati runtime. Gli asset originali e i crediti sono conservati nella demo pubblica.
-
-Per ricostruire: estrarre l’archivio in una directory vuota, creare `public/` copiandovi gli asset da `../../public/demos/kinetic/` (escludendo `_next` e i file HTML/TXT generati), eseguire `npm ci --cache /tmp/npm-cache` e `npm run build`. Copiare il contenuto di `out/` in `public/demos/kinetic/` del portfolio.
-
-Le demo non inviano richieste né pagamenti. Il Site originale mantiene il suo accesso.
-
-Ottimizzazioni della copia del 16 novembre 2026: KÍNETIC riduce la decodifica a 960/480 px, sospende il rendering quando non visibile e limita gli aggiornamenti diagnostici; VÉRA usa lo scroll nativo senza Lenis; VELAR elimina blur e filtri sulle chiavi per dispositivi touch. I sorgenti adattati sono inclusi nell’archivio.
+- `components/film/Partitura.tsx` contiene comandi, cronologia e gestione delle interruzioni.
+- `components/film/Experience.tsx` e `Director.tsx` compongono i sei capitoli. `app/partitura.css` contiene l’ultima direzione artistica.
+- `lib/data.ts` contiene i corsi, le lezioni e i docenti di fantasia. `components/JoinForm.tsx` convalida i dati di esempio senza inviarli.
+- `components/Link.tsx` usa collegamenti HTML con il prefisso corretto per il contenitore del portfolio. Gli URL e i frammenti di pagina restano condivisibili.
+- Per ricostruire dalla versione archiviata, ripristinare in `public` le cartelle `media`, `fonts`, `images`, `project-docs` e il file `ASSETS.md` copiandoli da `public/demos/kinetic/` del portfolio. Eseguire `npm ci`, `npm run typecheck`, `npm run lint` e `npm run build`. Per provare l’export eseguire `PORT=4212 npm start` e aprire <http://localhost:4212/demos/kinetic>.
