@@ -14,6 +14,13 @@ const nextConfig: NextConfig = {
       ],
     }];
   },
+  async redirects() {
+    return ["/maradona", "/demos/maradona"].map(source => ({
+      source,
+      destination: "/demos/maradona/index.html",
+      permanent: false,
+    }));
+  },
   async rewrites() {
     return {
       beforeFiles: [

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#041229">
+<title>Stadio Diego Armando Maradona · Napoli | Stadio360°</title>
+<meta name="description" content="Esplora lo stadio Maradona di Napoli. Scegli un settore, una fila e un posto e guarda il campo a 360° nella ricostruzione indipendente di ONE MAN.">
+<meta property="og:title" content="Come si vede dal tuo posto al Maradona?">
+<meta property="og:description" content="Dalle curve alla Posillipo, esplora Napoli dagli spalti in 3D.">
+<meta property="og:image" content="https://www.salvatorecannavale.it/demos/maradona/napoli.webp">
+<link rel="icon" href="symbol.svg">
+<link rel="preload" href="napoli.webp" as="image">
+<link rel="preload" href="anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="mr-dafoe-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="app.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header id="head">
+ <a class="brand" href="#inizio" aria-label="STADIO360°, torna alla panoramica"><img src="symbol.svg" alt="" width="50" height="42"><span>STADIO<b>360°</b></span></a>
+ <nav aria-label="Principale">
+  <button data-go="home" aria-current="page">Panoramica</button>
+  <button data-go="map">Mappa settori</button>
+  <button data-go="saved">Posti salvati<span class="count"></span></button>
+ </nav>
+ <div class="tools">
+  <button id="sound" aria-label="Audio stadio" title="Audio stadio" aria-pressed="false"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Audio</span></button>
+  <button data-go="saved" class="mini" aria-label="Posti salvati"><i data-icon="save"></i><span class="count"></span></button>
+  <button data-go="info" aria-label="Informazioni sul progetto" title="Informazioni"><i data-icon="info"></i></button>
+ </div>
+</header>
+<main>
+ <section id="home" aria-label="Panoramica">
+  <div class="sky" aria-hidden="true"></div>
+  <div id="aerial"><img class="aero" fetchpriority="high" src="napoli.webp" width="1774" height="887" draggable="false" alt="Veduta aerea illustrativa dello stadio illuminato al crepuscolo, con il golfo di Napoli e il Vesuvio sullo sfondo">
+    <div id="hotspots" aria-label="Settori sulla veduta aerea"></div>
+  </div>
+  <div class="intro">
+   <div class="eyebrow"><i data-icon="pin"></i> Napoli, Italia</div>
+   <h1><span>Stadio</span> <em>Diego Armando</em> <span>Maradona</span></h1>
+   <p>Scegli il tuo posto e scopri la vista sul campo<br class="wide"> prima di entrare allo stadio.</p>
+   <div class="actions">
+    <button class="primary" data-go="map"><i data-icon="seat"></i>Scegli il tuo posto<i data-icon="arrow"></i></button>
+    <button class="lottery" data-go="random" title="Apri un posto a caso" aria-label="Apri un posto a caso"><i data-icon="shuffle"></i></button>
+   </div>
+  </div>
+  <aside class="quick" aria-label="Viste rapide">
+   <div class="railTitle"><span>Viste rapide</span><div></div><small>Simulazione 3D</small></div>
+   <div id="shortcuts"></div>
+  </aside>
+ </section>
+ <section id="viewer" hidden aria-label="Visuale dal posto">
+  <div id="scene"></div>
+  <div id="busy" hidden role="status">Ingresso allo stadio…</div>
+  <div id="viewtop" class="overlay">
+   <button class="glass" id="back"><i data-icon="left"></i><span>Indietro</span></button>
+   <div class="end">
+    <button class="glass" id="ambient" aria-label="Audio stadio" title="Audio stadio" aria-pressed="false"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button>
+    <button class="glass" data-go="share" aria-label="Condividi posto" title="Condividi posto"><i data-icon="share"></i></button>
+    <button class="glass" id="save" aria-label="Salva posto" title="Salva posto"><i data-icon="save"></i></button>
+    <button class="glass" id="expand" aria-label="Visuale libera" title="Visuale libera"><i data-icon="expand"></i></button>
+   </div>
+  </div>
+  <div class="zoom overlay">
+   <button id="zin" aria-label="Avvicina"><i data-icon="plus"></i></button>
+   <button id="zout" aria-label="Allontana"><i data-icon="minus"></i></button>
+   <button id="reset" title="Ricentra" aria-label="Ricentra visuale"><i data-icon="reset"></i></button>
+  </div>
+  <div id="drag" class="glass"><i data-icon="orbit"></i>Trascina per guardarti intorno</div>
+  <div id="viewbase" class="overlay">
+    <div><p id="caption"></p><h2 id="where" aria-live="polite"></h2><p id="meta"></p></div>
+    <div class="viewactions"><div class="step"><button id="prev" aria-label="Posto precedente"><i data-icon="prev"></i></button><button id="next" aria-label="Posto successivo"><i data-icon="next"></i></button></div>
+     <button class="primary" data-go="map"><i data-icon="map"></i>Cambia posto</button></div>
+  </div>
+  <button id="restore" class="glass" hidden aria-label="Mostra comandi"><i data-icon="collapse"></i></button>
+ </section>
+</main>
+<dialog id="map" aria-labelledby="maptitle">
+ <div class="bar"><h2 id="maptitle">Scegli il tuo posto</h2><button class="close" aria-label="Chiudi"><i data-icon="close"></i></button></div>
+ <div class="pick">
+ <div class="diagram">
+  <div class="switch" aria-label="Anello"><button data-tier="1">Superiore</button><button data-tier="0">Inferiore</button></div>
+  <svg id="plan" viewBox="-220 -158 440 316" aria-hidden="true"></svg>
+  <div class="hint" id="hint">Tocca un settore sulla mappa o usa i controlli.</div>
+ </div>
+ <form id="selection">
+  <label class="sector">Tribuna o curva<span class="input"><select id="side"></select><i data-icon="down"></i></span></label>
+  <label class="block">Settore<span class="input"><select id="block"></select><i data-icon="down"></i></span></label>
+  <label class="row">Fila<span class="input"><select id="row"></select><i data-icon="down"></i></span></label>
+  <label class="number">Posto<span class="input"><select id="num"></select><i data-icon="down"></i></span></label>
+  <div id="rowSeats"><div class="toward">Campo</div><div id="chairs"></div></div>
+  <div class="hint">Simulazione indipendente. File, posti e visuali sono indicativi.</div>
+  <button class="primary" type="submit"><i data-icon="orbit"></i>Vedi dal posto<i data-icon="arrow"></i></button>
+ </form></div>
+</dialog>
+<dialog id="saved" aria-labelledby="savedtitle">
+ <div class="bar"><h2 id="savedtitle">Posti salvati</h2><button class="close" aria-label="Chiudi"><i data-icon="close"></i></button></div>
+ <div id="favorites"></div>
+</dialog>
+<dialog id="info" aria-labelledby="infotitle">
+ <div class="bar"><h2 id="infotitle">Dentro il Maradona</h2><button class="close" aria-label="Chiudi"><i data-icon="close"></i></button></div>
+ <div class="article">
+ <p>Lo stadio di Fuorigrotta è stato inaugurato nel 1959. Sul lato dei Distinti la scritta Napoli guarda le tribune. La Curva B è a nord e la A a sud.</p>
+ <dl><div><dt>Capienza indicativa</dt><dd>54.726</dd></div><div><dt>Anelli attivi</dt><dd>2</dd></div><div><dt>Campo</dt><dd>105 × 68 m</dd></div></dl>
+ <h3>Come funziona</h3>
+ <p>Tocca un punto luminoso o apri la mappa. Scegli anello, settore, fila e posto. Trascina per guardarti intorno, allarga due dita per avvicinarti. Da tastiera usa le frecce, + e − e il tasto 0 per ricentrare.</p>
+ <h3>Quanto è precisa la visuale?</h3>
+ <p>È una simulazione 3D dello stadio vuoto. Le sigle e le capienze provengono dalle piante pubblicate nel 2023. File, numeri di posto, pedane, altezze e ostacoli sono ricostruiti. La visuale reale può variare. L’immagine aerea è generata con IA.</p>
+ <p>Progetto indipendente di <a href="/#progetti">ONE MAN</a>, senza affiliazione con SSC Napoli. Non vende biglietti. I posti salvati restano nel browser.</p>
+ <p class="sources">Fonti &nbsp; <a href="https://www.comune.napoli.it/vivere-il-comune/luoghi/stadio-diego-armando-maradona/" target="_blank" rel="noopener">Comune di Napoli</a> · <a href="https://archistadia.it/napoli-mappa-stadio-settori-maradona/" target="_blank" rel="noopener">Archistadia</a></p>
+ </div>
+</dialog>
+<dialog id="link" aria-label="Condividi il posto"><div class="bar"><h2>Link al posto</h2><button class="close" aria-label="Chiudi"><i data-icon="close"></i></button></div><input id="url" aria-label="Link da copiare" readonly></dialog>
+<div id="toast" role="status"></div>
+<noscript>Per esplorare lo stadio attiva JavaScript nel browser.</noscript>
+</body></html>

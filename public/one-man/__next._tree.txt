@@ -5,4 +5,4 @@
 :HL["/one-man/_next/static/media/mr_dafoe_latin_400_normal-s.p.3du2tf1anvclx.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/one-man/_next/static/chunks/16sbgrfu_bs-y.css","style"]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"dk6Y0XuieaE9ckOJ0RM-q","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"GbUGD1AaJZY37Q4dbxBgM","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
