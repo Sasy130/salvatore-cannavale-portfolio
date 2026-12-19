@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#041229">
 <title>Stadio Diego Armando Maradona · Napoli | Stadio360°</title>
-<meta name="description" content="Esplora lo stadio Maradona di Napoli. Scegli un settore, una fila e un posto e guarda il campo a 360° nella ricostruzione indipendente di ONE MAN.">
+<meta name="description" content="Esplora lo stadio Maradona di Napoli. Vola dal cielo di Napoli al tuo posto e guarda il campo a 360° nella ricostruzione indipendente di ONE MAN.">
 <meta property="og:title" content="Come si vede dal tuo posto al Maradona?">
 <meta property="og:description" content="Dalle curve alla Posillipo, esplora Napoli dagli spalti in 3D.">
 <meta property="og:image" content="https://www.salvatorecannavale.it/demos/maradona/napoli.webp">
@@ -52,6 +52,15 @@
  <section id="viewer" hidden aria-label="Visuale dal posto">
   <div id="scene"></div>
   <div id="busy" hidden role="status">Ingresso allo stadio…</div>
+  <div id="travelling" hidden>
+    <div id="destination" hidden aria-hidden="true"><span></span></div>
+    <div class="trip">
+     <div><p id="destSector"></p><strong id="destText"></strong></div>
+     <button type="button" class="glass" id="skip">Salta il volo<i data-icon="skip"></i></button>
+     <div class="timeline" aria-hidden="true"><i id="flightProgress"></i></div>
+     <span id="altitude" aria-hidden="true">Fuorigrotta</span>
+    </div>
+  </div>
   <div id="viewtop" class="overlay">
    <button class="glass" id="back"><i data-icon="left"></i><span>Indietro</span></button>
    <div class="end">
@@ -62,10 +71,12 @@
    </div>
   </div>
   <div class="zoom overlay">
+   <button id="gyro" hidden aria-pressed="false" aria-label="Guarda muovendo il telefono" title="Guarda muovendo il telefono"><i data-icon="gyro"></i></button>
    <button id="zin" aria-label="Avvicina"><i data-icon="plus"></i></button>
    <button id="zout" aria-label="Allontana"><i data-icon="minus"></i></button>
    <button id="reset" title="Ricentra" aria-label="Ricentra visuale"><i data-icon="reset"></i></button>
   </div>
+  <button type="button" class="overlay glass" id="replay" title="Rivedi il volo"><i data-icon="flight"></i>Rivedi il volo</button>
   <div id="drag" class="glass"><i data-icon="orbit"></i>Trascina per guardarti intorno</div>
   <div id="viewbase" class="overlay">
     <div><p id="caption"></p><h2 id="where" aria-live="polite"></h2><p id="meta"></p></div>
@@ -103,9 +114,9 @@
  <p>Lo stadio di Fuorigrotta è stato inaugurato nel 1959. Sul lato dei Distinti la scritta Napoli guarda le tribune. La Curva B è a nord e la A a sud.</p>
  <dl><div><dt>Capienza indicativa</dt><dd>54.726</dd></div><div><dt>Anelli attivi</dt><dd>2</dd></div><div><dt>Campo</dt><dd>105 × 68 m</dd></div></dl>
  <h3>Come funziona</h3>
- <p>Tocca un punto luminoso o apri la mappa. Scegli anello, settore, fila e posto. Trascina per guardarti intorno, allarga due dita per avvicinarti. Da tastiera usa le frecce, + e − e il tasto 0 per ricentrare.</p>
+ <p>Scegli anello, settore, fila e posto. Il volo dal cielo di Napoli si può saltare o rivedere. Trascina per guardarti intorno, allarga due dita per avvicinarti. Su telefoni compatibili usa il pulsante con il telefono per guardarti intorno muovendo il dispositivo. I dati dei sensori restano sul telefono. Da tastiera usa le frecce, + e − e il tasto 0 per ricentrare.</p>
  <h3>Quanto è precisa la visuale?</h3>
- <p>È una simulazione 3D dello stadio vuoto. Le sigle e le capienze provengono dalle piante pubblicate nel 2023. File, numeri di posto, pedane, altezze e ostacoli sono ricostruiti. La visuale reale può variare. L’immagine aerea è generata con IA.</p>
+ <p>È una simulazione 3D dello stadio vuoto. Le sigle e le capienze provengono dalle piante pubblicate nel 2023. File, numeri di posto, pedane, altezze e ostacoli sono ricostruiti. La visuale reale può variare. L’illustrazione iniziale è generata con IA. Il quartiere e il profilo del Vesuvio nel volo sono interpretazioni artistiche.</p>
  <p>Progetto indipendente di <a href="/#progetti">ONE MAN</a>, senza affiliazione con SSC Napoli. Non vende biglietti. I posti salvati restano nel browser.</p>
  <p class="sources">Fonti &nbsp; <a href="https://www.comune.napoli.it/vivere-il-comune/luoghi/stadio-diego-armando-maradona/" target="_blank" rel="noopener">Comune di Napoli</a> · <a href="https://archistadia.it/napoli-mappa-stadio-settori-maradona/" target="_blank" rel="noopener">Archistadia</a></p>
  </div>
