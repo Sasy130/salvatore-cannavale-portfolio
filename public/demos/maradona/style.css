@@ -266,3 +266,66 @@ dt{font-size:14px}dd{font-weight:650;font-size:1.19rem;color:white}
  #viewbase .primary{font-size:14px;padding-inline:8px;gap:5px}
  #viewbase h2{font-size:24px}
 }
+
+/* Dal golfo al seggiolino */
+#viewer.loading{background:linear-gradient(#030f27c9,#041124b0),center / cover url(napoli.webp)}
+#viewer:is(.loading,.flying) :is(#viewbase,.zoom,#replay,#drag){visibility:hidden;pointer-events:none;opacity:0}
+#viewer.flying:after{background:linear-gradient(#000c2055,transparent 19% 64%,#010b1be8)}
+#viewer:not(.flying) #viewbase{animation:appear .54s var(--ease)}
+#replay{right:var(--pad);bottom:calc(max(5%,env(safe-area-inset-bottom)) + 85px);padding:0 17px;font-size:15px;gap:8px}
+#replay .ico{transform:rotate(38deg);width:19px;height:19px}
+#gyro[aria-pressed=true]{color:var(--cyan);background:#003e6966}
+#gyro[hidden]+button{border-top:0}
+#travelling{position:absolute;inset:0;pointer-events:none;z-index:2}
+.trip{position:absolute;left:var(--pad);right:var(--pad);bottom:max(5%,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr auto;align-items:center;gap:15px 20px}
+.trip p,.trip>span{font-size:clamp(12px,1vw,16px);font-weight:680;letter-spacing:.14em;text-transform:uppercase;color:#b1ecff}
+.trip strong{display:block;font-size:clamp(24px,2.4vw,48px);letter-spacing:-.04em;line-height:1.16;margin-top:3px}
+.trip>span{font-size:12px;letter-spacing:.1em;color:#d4e5f6}
+.timeline{grid-column:1/-1;background:#daeaff42;height:3px;overflow:hidden;border-radius:4px}
+#flightProgress{display:block;transform-origin:left;height:100%;background:#58dffe;box-shadow:0 0 13px #18ceff}
+#skip{pointer-events:auto;font-size:15px;padding-inline:20px;align-self:end}
+#skip svg{width:17px}
+#destination{position:absolute;transform:translate(-50%,-50%);width:16px;height:16px;border:3px solid #fff;background:#2dedff;box-shadow:0 0 0 5px #0ebefb88,0 0 32px 5px #03a3ff;border-radius:50%}
+#destination:before{content:'';position:absolute;inset:-14px;border:1px solid #fff9;border-radius:50%}
+#destination span{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);padding:7px 14px;white-space:nowrap;line-height:1;color:#041128;background:#a6f0ff;box-shadow:0 4px 20px #0005;font-size:15px;font-weight:700;border-radius:28px}
+#destination span:after{content:'';position:absolute;left:50%;width:1px;top:100%;height:34px;background:#d3fbff}
+@media(max-width:860px) and (orientation:portrait){
+ #replay{bottom:calc(max(23px,env(safe-area-inset-bottom)) + 107px);height:38px;min-width:42px;font-size:13px;padding:0 12px;gap:6px}
+ #viewbase h2{font-size:clamp(22px,6.1vw,28px)}
+ #viewbase{gap:12px}
+ #drag{bottom:auto;top:15%;font-size:13px}
+ .zoom{top:43%}
+ .trip{gap:10px;bottom:max(4%,env(safe-area-inset-bottom))}
+ .trip strong{font-size:clamp(18px,5.25vw,28px)}.trip p{font-size:11px;letter-spacing:.09em}
+ .trip>span{font-size:11px}
+ #skip{font-size:13px;padding:0 12px;gap:5px;height:42px}
+}
+@media(max-width:450px) and (orientation:portrait){
+ #replay{bottom:calc(max(23px,env(safe-area-inset-bottom)) + 148px)}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #replay{bottom:76px;font-size:13px;height:36px;padding:0 12px}
+ .zoom{top:42%;display:flex;flex-direction:column}
+ .zoom button{height:36px;width:40px}
+ #viewbase h2{font-size:20px}#caption,#meta{font-size:11px}
+ .trip{bottom:6%;gap:8px}.trip strong{font-size:22px}
+ #drag{display:none}
+}
+@media(max-height:390px) and (orientation:landscape){
+ .zoom{top:43%}
+ #replay{bottom:71px}
+ .zoom button{height:33px;width:36px}
+}
+@media(max-width:354px){
+ .trip strong{font-size:17px}#skip{font-size:12px;padding:0 9px}
+}
+
+#viewer.flying .end button:not(#ambient){display:none}
+#viewer.flying #ambient{background:#031325aa}
+#viewer.loading #busy:before{content:'';height:15px;width:15px;border-radius:50%;border:2px solid #56d7ff47;border-top-color:var(--cyan);animation:orbit 1s linear infinite}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@media(min-height:541px) and (max-width:860px){#drag{top:14%;bottom:auto}}
+@media(max-height:360px) and (orientation:landscape){
+ #replay{right:calc(var(--pad) + 52px);height:34px;bottom:auto;top:68px}
+ .zoom{top:48%}
+}
