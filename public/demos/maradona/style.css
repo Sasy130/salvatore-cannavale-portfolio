@@ -329,3 +329,78 @@ dt{font-size:14px}dd{font-weight:650;font-size:1.19rem;color:white}
  #replay{right:calc(var(--pad) + 52px);height:34px;bottom:auto;top:68px}
  .zoom{top:48%}
 }
+
+/* Il selettore dell'atmosfera e i comandi dagli spalti. */
+#experience,#matchBar{display:flex;align-items:center;font-size:15px;white-space:nowrap}
+#experience{border:1px solid #b8e4ff52;background:#03162ed9;backdrop-filter:blur(16px);border-radius:40px;padding:4px;width:min(346px,100%);pointer-events:auto;animation-delay:.24s}
+#experience button{height:42px;border-radius:32px;flex:1;gap:8px}
+#experience button:hover{background:#166a975e}
+#experience button[aria-pressed=true]{background:#e8f8ff;color:#031832}
+#experience button:first-child{flex:1.16}
+#matchBar{top:max(25px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);gap:8px}
+#viewer:is(.flying,.loading) #matchBar{display:none}
+#matchBar .glass,.partita #ambient{gap:7px;background:#021632ce;font-size:14px}
+#matchBar button:not(#freeze),.partita #ambient{padding-inline:16px}
+#matchBar .ico,#experience .ico{width:20px;height:20px}
+#freeze .ico{stroke-width:2.6;width:18px}
+#matchBar [aria-pressed=true]{color:#041934;background:var(--cyan);border-color:transparent}
+.partita #ambient[aria-pressed=true]{color:var(--cyan);border-color:#56d7ff88}
+.partita #sound span:last-child{display:inline}
+@media(max-width:860px){
+ #experience{position:absolute;bottom:67px;left:var(--pad);right:var(--pad);width:auto;max-width:424px;margin:auto;font-size:14px}
+ #experience button{height:37px}
+ #matchBar{top:calc(max(25px,env(safe-area-inset-top)) + 56px);gap:6px}
+ #matchBar .glass,.partita #ambient{font-size:13px;gap:6px;height:42px;min-width:42px}
+ #matchBar button:not(#freeze),.partita #ambient{padding-inline:13px}
+ #drag{top:calc(max(25px,env(safe-area-inset-top)) + 111px);bottom:auto}
+}
+@media(max-width:450px){
+ .partita #back{min-width:44px;padding:0}
+ .partita #back span{display:none}
+}
+@media(max-width:365px){
+ .partita #sound span:last-child{display:none}
+ #matchBar button:not(#freeze),.partita #ambient{padding-inline:10px}
+ .partita .end{gap:4px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #experience{position:static;height:40px;max-width:309px;margin:0;font-size:13px}
+ #experience button{height:31px}
+ #matchBar{top:13px;left:43%}
+ #back{padding-inline:0;width:44px}#back span{display:none}
+ #matchBar .glass,.partita #ambient{font-size:13px;gap:4px}
+ #matchBar button:not(#freeze),.partita #ambient{padding-inline:10px}
+}
+@media(max-height:540px) and (orientation:landscape) and (max-width:780px){
+ #matchBar{left:36%}
+ .partita #ambient span:last-child{display:none}
+ .partita #ambient{padding-inline:0}
+}
+@media(max-height:540px) and (orientation:landscape) and (max-width:675px){
+ #matchBar{left:calc(var(--pad) + 52px);transform:none}
+ #matchBar #match svg,#matchBar #follow svg{display:none}
+ .end button,.partita #ambient{min-width:39px;height:41px}
+}
+@media(min-height:541px) and (min-width:861px) and (max-width:970px){
+ #matchBar{left:44%}
+}
+@media(max-width:860px) and (orientation:portrait){
+ /* In verticale lasciamo libero tutto il campo, anche durante i tiri in porta. */
+ .partita #replay,.partita .zoom{bottom:calc(max(23px,env(safe-area-inset-bottom)) + 151px);height:44px}
+ .partita #replay{right:auto;left:var(--pad)}
+ .partita .zoom{top:auto;transform:none;display:flex}
+ .partita .zoom button{width:44px;height:42px}
+ .partita .zoom button+button{border-top:0;border-left:1px solid var(--edge)}
+ .partita #gyro[hidden]+button{border-left:0}
+}
+@media(max-width:365px) and (orientation:portrait){
+ .partita #replay span{display:none}
+}
+body:has(#toast:not(:empty)) #drag{visibility:hidden}
+@media(max-height:540px) and (orientation:landscape) and (max-width:740px){
+ #experience{max-width:43vw}
+ #experience button{gap:4px;font-size:12px}
+ #experience .ico{width:16px}
+ .actions .primary{padding:0 12px;font-size:14px;gap:6px}
+ .actions{gap:7px}
+}

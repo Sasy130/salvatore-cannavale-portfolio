@@ -4,10 +4,10 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#041229">
 <title>Stadio Diego Armando Maradona · Napoli | Stadio360°</title>
-<meta name="description" content="Esplora lo stadio Maradona di Napoli. Vola dal cielo di Napoli al tuo posto e guarda il campo a 360° nella ricostruzione indipendente di ONE MAN.">
+<meta name="description" content="Vola dal cielo di Napoli al tuo posto al Maradona. Esplora lo stadio a 360° o attiva la modalità Partita con tifosi, cori e azioni in campo. Simulazione di ONE MAN.">
 <meta property="og:title" content="Come si vede dal tuo posto al Maradona?">
-<meta property="og:description" content="Dalle curve alla Posillipo, esplora Napoli dagli spalti in 3D.">
-<meta property="og:image" content="https://www.salvatorecannavale.it/demos/maradona/napoli.webp">
+<meta property="og:description" content="Dalle curve alla Posillipo, vivi la partita in 3D dal posto che scegli.">
+<meta property="og:image" content="https://www.salvatorecannavale.it/one-man/assets/project-covers/maradona.webp">
 <link rel="icon" href="symbol.svg">
 <link rel="preload" href="napoli.webp" as="image">
 <link rel="preload" href="anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -38,7 +38,10 @@
   <div class="intro">
    <div class="eyebrow"><i data-icon="pin"></i> Napoli, Italia</div>
    <h1><span>Stadio</span> <em>Diego Armando</em> <span>Maradona</span></h1>
-   <p>Scegli il tuo posto e scopri la vista sul campo<br class="wide"> prima di entrare allo stadio.</p>
+   <div id="experience" role="group" aria-label="Atmosfera dello stadio">
+    <button data-mode="tour" aria-pressed="true"><i data-icon="seat"></i>Stadio vuoto</button>
+    <button data-mode="partita" aria-pressed="false"><i data-icon="ball"></i>Partita</button>
+   </div>
    <div class="actions">
     <button class="primary" data-go="map"><i data-icon="seat"></i>Scegli il tuo posto<i data-icon="arrow"></i></button>
     <button class="lottery" data-go="random" title="Apri un posto a caso" aria-label="Apri un posto a caso"><i data-icon="shuffle"></i></button>
@@ -62,13 +65,18 @@
     </div>
   </div>
   <div id="viewtop" class="overlay">
-   <button class="glass" id="back"><i data-icon="left"></i><span>Indietro</span></button>
+   <button class="glass" id="back" aria-label="Indietro"><i data-icon="left"></i><span>Indietro</span></button>
    <div class="end">
-    <button class="glass" id="ambient" aria-label="Audio stadio" title="Audio stadio" aria-pressed="false"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button>
+    <button class="glass" id="ambient" aria-label="Audio stadio" title="Audio stadio" aria-pressed="false"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span hidden>Cori</span></button>
     <button class="glass" data-go="share" aria-label="Condividi posto" title="Condividi posto"><i data-icon="share"></i></button>
     <button class="glass" id="save" aria-label="Salva posto" title="Salva posto"><i data-icon="save"></i></button>
     <button class="glass" id="expand" aria-label="Visuale libera" title="Visuale libera"><i data-icon="expand"></i></button>
    </div>
+  </div>
+  <div id="matchBar" role="group" aria-label="Modalità partita" class="overlay">
+    <button class="glass" id="match" aria-pressed="false" title="Partita o stadio vuoto"><i data-icon="ball"></i>Partita</button>
+    <button class="glass" id="follow" aria-pressed="false" hidden><i data-icon="follow"></i>Segui palla</button>
+    <button class="glass" id="freeze" aria-label="Pausa partita" title="Pausa partita" hidden><i data-icon="pause"></i></button>
   </div>
   <div class="zoom overlay">
    <button id="gyro" hidden aria-pressed="false" aria-label="Guarda muovendo il telefono" title="Guarda muovendo il telefono"><i data-icon="gyro"></i></button>
@@ -76,7 +84,7 @@
    <button id="zout" aria-label="Allontana"><i data-icon="minus"></i></button>
    <button id="reset" title="Ricentra" aria-label="Ricentra visuale"><i data-icon="reset"></i></button>
   </div>
-  <button type="button" class="overlay glass" id="replay" title="Rivedi il volo"><i data-icon="flight"></i>Rivedi il volo</button>
+  <button type="button" class="overlay glass" id="replay" aria-label="Rivedi il volo" title="Rivedi il volo"><i data-icon="flight"></i><span>Rivedi il volo</span></button>
   <div id="drag" class="glass"><i data-icon="orbit"></i>Trascina per guardarti intorno</div>
   <div id="viewbase" class="overlay">
     <div><p id="caption"></p><h2 id="where" aria-live="polite"></h2><p id="meta"></p></div>
@@ -115,8 +123,11 @@
  <dl><div><dt>Capienza indicativa</dt><dd>54.726</dd></div><div><dt>Anelli attivi</dt><dd>2</dd></div><div><dt>Campo</dt><dd>105 × 68 m</dd></div></dl>
  <h3>Come funziona</h3>
  <p>Scegli anello, settore, fila e posto. Il volo dal cielo di Napoli si può saltare o rivedere. Trascina per guardarti intorno, allarga due dita per avvicinarti. Su telefoni compatibili usa il pulsante con il telefono per guardarti intorno muovendo il dispositivo. I dati dei sensori restano sul telefono. Da tastiera usa le frecce, + e − e il tasto 0 per ricentrare.</p>
+ <h3>Partita dagli spalti</h3>
+ <p>Attiva Partita per riempire lo stadio. Le due squadre ripetono un’azione di 48 secondi. In 3D, Segui palla orienta la visuale dal tuo posto. Trascina per riprendere il controllo. Con il movimento ridotto la partita parte in pausa.</p>
+ <p>Tocca Cori per ascoltare la curva. Il suono è ricreato con voci sintetiche, tamburi e registrazioni di pubblico di altri eventi. <a href="crediti.txt" target="_blank" rel="noopener">Crediti audio</a></p>
  <h3>Quanto è precisa la visuale?</h3>
- <p>È una simulazione 3D dello stadio vuoto. Le sigle e le capienze provengono dalle piante pubblicate nel 2023. File, numeri di posto, pedane, altezze e ostacoli sono ricostruiti. La visuale reale può variare. L’illustrazione iniziale è generata con IA. Il quartiere e il profilo del Vesuvio nel volo sono interpretazioni artistiche.</p>
+ <p>È una simulazione 3D. Le sigle e le capienze provengono dalle piante pubblicate nel 2023. File, numeri di posto, pedane, altezze e ostacoli sono ricostruiti. La visuale reale può variare. L’illustrazione iniziale è generata con IA. Il quartiere e il profilo del Vesuvio nel volo sono interpretazioni artistiche.</p>
  <p>Progetto indipendente di <a href="/#progetti">ONE MAN</a>, senza affiliazione con SSC Napoli. Non vende biglietti. I posti salvati restano nel browser.</p>
  <p class="sources">Fonti &nbsp; <a href="https://www.comune.napoli.it/vivere-il-comune/luoghi/stadio-diego-armando-maradona/" target="_blank" rel="noopener">Comune di Napoli</a> · <a href="https://archistadia.it/napoli-mappa-stadio-settori-maradona/" target="_blank" rel="noopener">Archistadia</a></p>
  </div>
