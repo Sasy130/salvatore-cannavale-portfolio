@@ -1,0 +1,11 @@
+DRIVE OS · Schema tridimensionale per la verifica dei danni
+
+CarConcept, © 2024 Darmstadt Graphics Group GmbH, Eric Chadwick.
+Creative Commons Attribuzione 4.0 Internazionale (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept
+
+Modello originario di Unity Fan, Free Concept Car 004 (CC0).
+Adattamento per DRIVE OS: geometrie raggruppate e quantizzate, rimozione
+degli interni e delle texture originali, nuovi materiali, targa e luci.
+La sagoma è indicativa e non rappresenta un allestimento specifico.

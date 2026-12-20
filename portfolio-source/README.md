@@ -1,3 +1,11 @@
+# ONE MAN · Gestionali
+
+La sezione [Gestionali](https://www.salvatorecannavale.it/#gestionali) segue i progetti. Per cambiare le immagini o i collegamenti modifica `components/vice/ManagementShowcase.tsx` nel sorgente della home. Le sei schermate in `public/assets/gestionali` mostrano dati dimostrativi. La selezione Panoramica, Calendario o Flotta decide anche la pagina di ingresso nella demo.
+
+Il percorso `/gestionali/drive-os` apre la versione pubblica statica di DRIVE OS senza account. Le modifiche restano nella scheda e si azzerano alla ricarica. Per ricostruire la demo consulta `demo-sources/drive-os/README.md`. Usa questa versione per il portfolio e mantieni separato il gestionale privato.
+
+---
+
 # ONE MAN · Il vinile
 
 Il tramonto si trasforma in notte toccando il sole o trascinandolo in orizzontale. Il selettore «Scena notturna» permette di fare la stessa cosa da tastiera. La palette accompagna il visitatore fino ai contatti. L’apertura, il menu fotografico, l’indice dei dodici progetti e la cartolina restano parte dello stesso percorso.

@@ -26,8 +26,10 @@ const nextConfig: NextConfig = {
       beforeFiles: [
         { source: "/", destination: "/one-man/index.html" },
         { source: "/proposte", destination: "/one-man/proposte.html" },
+        { source: "/gestionali/drive-os", destination: "/demos/drive-os/index.html" },
       ],
       afterFiles: [
+        { source: "/demos/drive-os", destination: "/demos/drive-os/index.html" },
         { source: "/demos/dimora-mia", destination: "/demos/dimora-mia/index.html" },
         { source: "/demos/dimora-mia/admin", destination: "/demos/dimora-mia/admin.html" },
         { source: "/demos/velar", destination: "/demos/velar/index.html" },
